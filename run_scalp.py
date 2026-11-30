@@ -23,6 +23,45 @@ from desk.config import CFG
 from desk.data import NaverSource
 
 CHASE = 0.03
+# 15시 종가베팅 잠정: 장중 가격으로 조건(+5~20% · 고가의 97% 이상 · 오늘 거래대금 상위 30)을 미리 확인
+CB_FROM, CB_TO = (14, 30), (15, 25)
+
+
+def close_bet(src, s: dict, now) -> dict | None:
+    """아침에 저장한 거래대금 상위 150 후보군의 오늘 장중 봉으로 종가베팅 조건 잠정 판정."""
+    today = now.strftime("%Y-%m-%d")
+    rows = []
+    for p in s.get("pool") or []:
+        try:
+            df = src.ohlcv(p["code"], 5)
+        except Exception:
+            continue
+        if len(df) < 2 or df.index[-1].strftime("%Y-%m-%d") != today:
+            continue
+        t, y = df.iloc[-1], df.iloc[-2]
+        if not (t["close"] > 0 and y["close"] > 0 and t["high"] > 0):
+            continue
+        rows.append({"code": p["code"], "name": p["name"], "cur": float(t["close"]), "high": float(t["high"]),
+                     "chg": float(t["close"] / y["close"] - 1), "near_high": float(t["close"] / t["high"]),
+                     "value": float(t["close"] * t["volume"])})
+    if not rows:
+        return None
+    rows.sort(key=lambda r: -r["value"])
+    for i, r in enumerate(rows):
+        r["vrank"] = i + 1
+    g = (s.get("grades") or {}).get("CLOSE")
+    badge = {"pass": "✅ 통과", "near": "🟡 근접", "weak": "⚪ 약함", "avoid": "⛔ 회피"}.get(g, "")
+    hit, near = [], []
+    for r in rows:
+        ok_chg, ok_hi, ok_v = 0.05 <= r["chg"] <= 0.20, r["near_high"] >= 0.97, r["vrank"] <= 30
+        if ok_chg and ok_hi and ok_v:
+            hit.append(r)
+        elif r["vrank"] <= 40 and 0.04 <= r["chg"] <= 0.22 and r["near_high"] >= 0.95:
+            r["miss"] = ", ".join(x for x, ok in (("상승률", ok_chg), ("고가 근처", ok_hi), ("거래대금", ok_v)) if not ok)
+            near.append(r)
+    return {"at": now.strftime("%Y-%m-%d %H:%M"), "badge": badge, "grade": g, "hit": hit[:10], "near": near[:10],
+            "rule": "+5~20% · 현재가가 고가의 97% 이상 · 오늘 거래대금 상위 30 (후보군 150 기준)",
+            "note": "잠정 — 15:20 단일가 전 재확인, 확정은 장 마감 기준. 검증: 종가 매수 → 다음 날 시가 매도 순수익 +0.04%(코스피 대비 −0.11%), 추천 기준 미달"}
 
 
 def _j(p, default):
@@ -32,7 +71,7 @@ def _j(p, default):
         return default
 
 
-def hourly(src=None, send: bool = True) -> dict:
+def hourly(src=None, send: bool = True, force_cb: bool = False) -> dict:
     src = src or NaverSource()
     s = _j(CFG.docs_data_dir / "scalp.json", None)
     if not s:
@@ -90,6 +129,11 @@ def hourly(src=None, send: bool = True) -> dict:
             d["note"] = "수급은 장 마감 후 확정"
         live[code] = d
     out = {"at": now.strftime("%Y-%m-%d %H:%M"), "asof": s["asof"], "items": live}
+    hm = (now.hour, now.minute)
+    if CB_FROM <= hm <= CB_TO or force_cb:
+        cb = close_bet(src, s, now)
+        if cb:
+            out["close_bet"] = cb
     (CFG.docs_data_dir / "scalp_live.json").write_text(json.dumps(out, ensure_ascii=False, default=float), encoding="utf-8")
     # 알림
     st = _j(CFG.state_dir / "scalp_alerts.json", {})
@@ -99,6 +143,16 @@ def hourly(src=None, send: bool = True) -> dict:
     if not st["morning"] and now.hour <= 8:
         msgs.append(scalp.text(s, live, head="⚡ 단타 가이더 아침 목록" + (" (수급 자료 도착 전 — 08시대 갱신)" if s["asof"] < (now - pd.Timedelta(days=1)).strftime("%Y-%m-%d") else "")))
         st["morning"] = True
+    cb = out.get("close_bet")
+    if cb and not st.get("cb"):
+        L = [f"🕒 종가베팅 잠정 ({cb['at'][11:]}) {cb['badge']} — {cb['rule']}"]
+        L.append("조건 충족: " + (", ".join(f"{i + 1}.{r['name']} {r['chg'] * 100:+.1f}% (고가 {r['near_high'] * 100:.0f}%·거래대금 {r['vrank']}위)"
+                                         for i, r in enumerate(cb["hit"][:8])) or "없음"))
+        if cb["near"]:
+            L.append("근접: " + ", ".join(f"{r['name']} {r['chg'] * 100:+.1f}% (부족: {r['miss']})" for r in cb["near"][:6]))
+        L.append(cb["note"])
+        msgs.append("\n".join(L))
+        st["cb"] = True
     new = [(c, d) for c, d in live.items() if d.get("prov_stage") == 0 and c not in st["sent"]]
     if new:
         msgs.append("⚡ 장중 신호: " + ", ".join(f"{'⭐' if items[c]['champ'] else ''}{items[c]['name']} {d['chg'] * 100:+.1f}% "
@@ -190,9 +244,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--hourly", action="store_true")
     ap.add_argument("--eval", action="store_true")
+    ap.add_argument("--close-bet", action="store_true", help="시각과 관계없이 종가베팅 잠정 확인")
     a = ap.parse_args()
-    if a.hourly:
-        hourly()
+    if a.hourly or a.close_bet:
+        hourly(force_cb=a.close_bet)
     if a.eval:
         evaluate()
     return 0

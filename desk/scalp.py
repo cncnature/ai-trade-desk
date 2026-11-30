@@ -407,6 +407,12 @@ def build(frames: dict[str, pd.DataFrame], kospi: pd.DataFrame, names: dict, aso
             if k == 0 and (asof, v, code) not in have:
                 log.append({"date": asof, "v": v, "code": code, "name": item["name"], "ref": item["close"], "entry": entry,
                             "k_range": item.get("k_range"), "level": item.get("level"), "champ": item["champ"]})
+    # 15시 종가베팅 잠정 확인용 후보군: 최근 20일 평균 거래대금 상위 150 (장중에 150종목만 빠르게 조회)
+    pool = []
+    for code, df in frames.items():
+        if len(df) >= 25 and df.index[-1].strftime("%Y-%m-%d") == asof and df["close"].iloc[-1] >= MINPX:
+            pool.append((float((df["close"] * df["volume"]).tail(20).mean()), code))
+    pool = [{"code": c, "name": names.get(c, (c, ""))[0]} for _, c in sorted(pool, reverse=True)[:150]]
     hidden = {}
     for lab in board:
         shown = [x for x in board[lab] if x["grade"] != "avoid"]
@@ -430,7 +436,7 @@ def build(frames: dict[str, pd.DataFrame], kospi: pd.DataFrame, names: dict, aso
                       "stats": ev["stats"][v], "live": model["live"].get(v, {}), "pass": {hz: passes(ev["stats"][v].get(hz)) for hz in HS},
                       "grade": GRADES[grade(v, ev["stats"][v], v in model["banned"])][0]}
                      for v in all_variants()],
-           "board": board, "hidden": hidden, "changes": model["changes"][:15],
+           "board": board, "hidden": hidden, "pool": pool, "changes": model["changes"][:15],
            "cutline": "⛔ 회피(검증 최선 t ≤ −3·강등) 숨김 · 칸마다 상위 10 · 순위 = 등급 > 추천 기법 > 외국인 보유율 상위 20% > 도달 확률 > 과거 순수익 > 거래대금",
            "grades": {v: grade(v, ev["stats"][v], v in model["banned"]) for v in all_variants()}}
     (CFG.docs_data_dir / "scalp.json").write_text(json.dumps(out, ensure_ascii=False, default=float), encoding="utf-8")

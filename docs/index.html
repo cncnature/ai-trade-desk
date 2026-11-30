@@ -87,6 +87,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:12px}
     <h2>⚡ 단타 가이더 · 1~3일 (스스로 고르고 강등하는 기법 21가지)</h2>
     <p class="rule" id="scnote"></p>
     <div class="card" id="schead"></div>
+    <div class="card" id="sccb" style="display:none;margin-top:14px"></div>
     <div class="cards" id="scboard" style="margin-top:14px"></div>
     <details style="margin-top:14px"><summary class="meta">기법별 검증·실전 성적 (21변형)</summary><div class="scroll"><table id="scrules"></table></div></details>
     <details style="margin-top:8px"><summary class="meta">스스로 바꾼 기록</summary><div id="scchg" class="meta"></div></details>
@@ -224,6 +225,12 @@ Promise.all([fetch('data/scalp.json',{cache:'no-store'}).then(r=>r.json()),fetch
   const odds=o=>['1','2','3'].map(h=>o[h]?`${h}일 ${Math.round(o[h].hit*100)}% (${P(o[h].net)})`:'').filter(Boolean).join(' · ');
   const med=r=>r===1?'🥇':r===2?'🥈':r===3?'🥉':`<span class="meta num">${r}.</span>`;
   const col=lab=>{const xs=s.board[lab]||[], hd=(s.hidden||{})[lab]||{};return `<div class="card"><div class="nm">${lab} <span class="meta">상위 ${xs.length}종목${hd.cut?` (+${hd.cut} 순위 밖)`:''}</span></div>${hd.n?`<div class="meta" title="${(hd.rules||[]).join(', ')}">⛔ 검증상 손실 기법 해당 ${hd.n}종목 숨김</div>`:''}${xs.length?`<div class="scroll"><table style="border:0">${xs.slice(0,25).map(x=>{const L=(lv.items||{})[x.code]||{};return `<tr><td>${x.rank?med(x.rank)+' ':''}${x.champ?'⭐':''}${x.name}<span class="meta num"> ${x.code}</span> <span class="meta">${x.badge||''}${x.quality?' · 🛡 우량':''}</span><div class="meta">${x.rule}${x.reach!=null?` · 즉시 도달 ${Math.round(x.reach*100)}%`:''}</div>${lab==='즉시'?`<div class="meta">${x.how||''} · 과거 수익 비율 ${odds(x.odds)}</div>`:''}${L.status?`<div class="meta"><b>${L.status}</b></div>`:''}${L.prov_stage!=null&&lab!=='즉시'?`<div class="meta">장중 잠정 ${L.prov_stage===0?'즉시':'D-'+L.prov_stage}</div>`:''}</td><td class="r num">${fmt(L.cur||x.close)}<div class="${cls(L.intraday?L.chg:x.chg)}">${pct((L.intraday?L.chg:x.chg)*100)}</div></td></tr>`;}).join('')}</table></div>`:'<div class="meta">없음</div>'}</div>`;};
+  const cb=lv.close_bet, kd=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+  if(cb&&cb.at.slice(0,10)===kd){$('sccb').style.display='';
+    const row=(r,i)=>`<tr><td>${i!=null?med(i+1)+' ':''}${r.name}<span class="meta num"> ${r.code}</span>${r.miss?`<div class="meta">부족: ${r.miss}</div>`:''}</td><td class="r num">${fmt(r.cur)}<div class="${cls(r.chg)}">${pct(r.chg*100)}</div></td><td class="r num meta">고가 ${Math.round(r.near_high*100)}%<br>거래대금 ${r.vrank}위</td></tr>`;
+    $('sccb').innerHTML=`<div class="nm">🕒 종가베팅 잠정 (${cb.at.slice(11)}) ${cb.badge}</div><div class="meta">${cb.rule} · ${cb.note}</div>
+    <div class="cards" style="margin-top:8px"><div><b>조건 충족</b>${cb.hit.length?`<div class="scroll"><table style="border:0">${cb.hit.map(row).join('')}</table></div>`:'<div class="meta">없음</div>'}</div>
+    <div><b>근접</b>${cb.near.length?`<div class="scroll"><table style="border:0">${cb.near.map(r=>row(r,null)).join('')}</table></div>`:'<div class="meta">없음</div>'}</div></div>`;}
   $('scboard').innerHTML=['즉시','D-1','D-2','D-3'].map(col).join('')+`<div class="meta" style="grid-column:1/-1">추천 커트라인: ${s.cutline||''} · 🛡 우량 = 외국인 보유율 상위 20%(이 시스템에서 유일하게 검증 통과한 종목 성격) · 배지: ✅ 통과 / 🟡 근접(손실이 우연 수준, 검증 최선 t > −2) / ⚪ 약함(−3 < t ≤ −2)</div>`;
   $('scrules').innerHTML=`<tr><th>기법</th><th>매도</th><th class="r">신호</th><th class="r">순수익</th><th class="r">수익 비율</th><th class="r">코스피 대비 (t)</th><th class="r">확인 구간 순수익</th><th class="r">실전</th><th>상태</th></tr>`+
     s.rules.map(r=>{const best=Object.entries(r.stats).filter(([h,v])=>h!=='reach'&&v).sort((a,b)=>(b[1].t||-9)-(a[1].t||-9))[0];if(!best)return '';const [h,v]=best, L=(r.live||{})[h];

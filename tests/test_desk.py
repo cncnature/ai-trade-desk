@@ -401,3 +401,24 @@ def test_scalp_grade_cutline():
     assert scalp.grade("X", {"N": mk(-2.5)}, False) == "weak"
     assert scalp.grade("X", {"N": mk(-3.5)}, False) == "avoid"
     assert scalp.grade("X", {"N": mk(-1.0)}, True) == "avoid"                   # 강등은 숨김
+
+
+def test_close_bet_provisional():
+    import pandas as pd
+
+    import run_scalp
+
+    now = pd.Timestamp("2026-12-01 15:00", tz="Asia/Seoul")
+    idx = pd.to_datetime(["2026-11-30", "2026-12-01"])
+    bars = {  # 오늘: A +8% 고가 근처(충족), B +8% 고가에서 밀림(근접), C +2%(제외)
+        "A": pd.DataFrame({"open": [100, 101], "high": [101, 108.5], "low": [99, 100], "close": [100, 108], "volume": [1e6, 9e6]}, index=idx),
+        "B": pd.DataFrame({"open": [100, 101], "high": [101, 112], "low": [99, 100], "close": [100, 108], "volume": [1e6, 8e6]}, index=idx),
+        "C": pd.DataFrame({"open": [100, 101], "high": [101, 103], "low": [99, 100], "close": [100, 102], "volume": [1e6, 7e6]}, index=idx),
+    }
+
+    class Src:
+        def ohlcv(self, c, n):
+            return bars[c]
+    s = {"pool": [{"code": c, "name": c} for c in bars], "grades": {"CLOSE": "near"}}
+    cb = run_scalp.close_bet(Src(), s, now)
+    assert [r["code"] for r in cb["hit"]] == ["A"] and [r["code"] for r in cb["near"]] == ["B"] and "고가 근처" in cb["near"][0]["miss"]
