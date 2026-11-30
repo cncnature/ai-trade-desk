@@ -233,7 +233,7 @@ Promise.all([fetch('data/latest.json',{cache:'no-store'}).then(r=>r.json()),Qp,E
     $('picks').innerHTML='<div class="cards">'+d.picks.map((p,i)=>`<div class="card">
       <div class="top"><div><div class="nm">${p.name}</div><div class="cd num">${p.code} · ${p.market}</div></div><div class="score">${p.score_pct}</div></div>
       <canvas id="sp${i}"></canvas>
-      <div class="plan num"><div><span>기준가</span>${fmt(p.entry_ref)}</div><div><span>손절</span>${fmt(p.stop)}</div><div><span>목표</span>${fmt(p.target)}</div><div><span>수량</span>${p.qty}주</div></div>
+      <div class="plan num"><div><span>기준가</span>${fmt(p.entry_ref)}</div>${p.stop?`<div><span>손절</span>${fmt(p.stop)}</div><div><span>목표</span>${fmt(p.target)}</div>`:`<div><span>매도</span>${p.hold_days}일째 종가</div>`}<div><span>수량</span>${p.qty}주</div></div>
       <div class="meta num">현재가 ${qClose(p.code,tday)} · 전일 대비 ${qChg(p.code,tday)} · ${tday} 판정 ${evMark('desk',p.code,tday)}</div>
       <div class="votes">${p.votes.map(v=>`<i>${v}</i>`).join('')}</div>
       ${p.event?`<div class="note">배당 ${fmt(p.event.dps)}원 (${p.event.yield_pct}%) · 마지막 매수일 ${p.event.last_buy} · 배당락 ${p.event.ex_date} — 마지막 매수일 종가에 매도</div>`:''}
@@ -309,17 +309,17 @@ function askPct(kind,code,name){
 }
 function renderHolds(P){
   const r=P.rules||{}, pos=Object.entries(P.positions||{});
-  $('rulebar').innerHTML=`<span>목표·손절 기본값: 목표 ${r.target_pct!=null?'+'+r.target_pct+'%':'ATR×3'} · 손절 ${r.stop_pct!=null?'-'+Math.abs(r.stop_pct)+'%':'ATR×2'}</span>
+  $('rulebar').innerHTML=`<span>목표·손절 기본값: ${r.target_pct==null&&r.stop_pct==null&&P.exit_mode==='time'?'<b>없음 — 10일 보유 후 종가 매도</b> (검증: 목표·손절·추적 손절 모두 10일 보유보다 나빴음)':`목표 ${r.target_pct!=null?'+'+r.target_pct+'%':(P.exit_mode==='time'?'없음':'ATR×3')} · 손절 ${r.stop_pct!=null?'-'+Math.abs(r.stop_pct)+'%':(P.exit_mode==='time'?'없음':'ATR×2')}`}</span>
     <button class="btn" onclick="askPct('TARGET','ALL','전체(보유+앞으로 살 종목)')">전체 목표 %</button>
     <button class="btn" onclick="askPct('STOP','ALL','전체(보유+앞으로 살 종목)')">전체 손절 %</button>
-    <button class="btn" onclick="cmd('RESET ALL','목표·손절을 ATR 기본값으로 되돌림')">기본값 복원</button>
+    <button class="btn" onclick="cmd('RESET ALL','목표·손절을 기본값(없음·10일 보유)으로 되돌림')">기본값 복원</button>
     ${pos.length?`<button class="btn sell" onclick="if(confirm('보유 ${pos.length}종목을 모두 지금 가격에 청산할까요?'))cmd('CLOSE ALL','보유 종목 전체 청산')">전체 청산</button>`:''}`;
   $('holds').innerHTML='<tr><th>보유 종목</th><th>매수일</th><th class="r">수량</th><th class="r">매수가</th><th class="r">현재가</th><th class="r">수익</th><th class="r">목표</th><th class="r">손절</th><th class="r">보유일</th><th></th></tr>'+
     (pos.length?pos.map(([c,p0])=>{const p={...p0,name:String(p0.name).replace(/['"\\]/g,'')}, q=qv(c), now=q?q.close:(p.last||p.entry), ret=(now/p.entry-1)*100;
       return `<tr><td>${p.name}<span class="meta num"> ${c}</span></td><td class="num">${p.entry_date}</td><td class="r num">${fmt(p.qty)}</td><td class="r num">${fmt(Math.round(p.entry))}</td>
       <td class="r num"><span class="lv" data-code="${c}" data-k="px">${fmt(Math.round(now))}</span></td><td class="r num"><span class="lv ${cls(ret)}" data-code="${c}" data-k="ret" data-entry="${p.entry}">${pct(ret)}</span></td>
-      <td class="r num">${fmt(Math.round(p.target))}${p.target_src?`<div class="meta">${p.target_src}</div>`:''}</td>
-      <td class="r num">${fmt(Math.round(p.stop))}${p.stop_src?`<div class="meta">${p.stop_src}</div>`:''}</td>
+      <td class="r num">${p.target?fmt(Math.round(p.target)):'—'}${p.target_src?`<div class="meta">${p.target_src}</div>`:''}</td>
+      <td class="r num">${p.stop?fmt(Math.round(p.stop)):'—'}${p.stop_src?`<div class="meta">${p.stop_src}</div>`:''}</td>
       <td class="r num">${p.days}/${p.hold_days}</td>
       <td style="white-space:nowrap"><button class="btn" onclick="askPct('TARGET','${c}','${p.name}')">목표 %</button><button class="btn" onclick="askPct('STOP','${c}','${p.name}')">손절 %</button><button class="btn sell" onclick="if(confirm('${p.name} 을(를) 지금 가격에 청산할까요?'))cmd('CLOSE ${c}','${p.name} 지금 가격으로 청산')">청산</button></td></tr>`;}).join('')
      :`<tr><td colspan="10" class="meta">보유 종목 없음${P.pending.length?` · 시가 매수 대기 ${P.pending.length}종목 (등록 ${P.pending[0].queued_at||'—'} — 09:00 이후 등록분은 다음 장 시가) (${P.pending.slice(0,6).map(x=>x.name).join(', ')}${P.pending.length>6?' 외':''})`:''}</td></tr>`);

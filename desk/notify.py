@@ -21,7 +21,7 @@ def daily_message(asof: str, validation: dict, picks: list[dict], paper: dict, e
     lines.append(f"검증 통과 팩터: {', '.join(passed) if passed else '없음 → 오늘 매수 후보 없음'}")
     for p in picks:
         lines.append(f"• {p['name']}({p['code']}) 점수 {p['score_pct']} | 기준 {p['entry_ref']:,} "
-                     f"손절 {p['stop']:,} 목표 {p['target']:,} | {p['qty']}주")
+                     + (f"손절 {p['stop']:,} 목표 {p['target']:,}" if p['stop'] else f"{p['hold_days']}일 보유") + f" | {p['qty']}주")
     for e in events:
         if e["type"] == "SELL":
             lines.append(f"↩ 청산 {e['name']} {e['ret_pct']:+.2f}% ({e['reason']})")

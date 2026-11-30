@@ -105,6 +105,8 @@ def main() -> int:
 
     # ── 후보 ──
     paper = PaperBroker()
+    if paper.adopt_exit_mode():
+        print("청산 방식 변경: 목표·손절 없음, 10일 보유 (reports/exit_test.md)")
     picks = score.pick(panel, val, names, paper.equity())
     if event_strategy.NAME in val["passed"]:  # 배당 D-3 은 검정을 통과했을 때만 후보로
         have = {p["code"] for p in picks}

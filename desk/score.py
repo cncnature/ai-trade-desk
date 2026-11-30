@@ -39,6 +39,11 @@ def plan_trade(row: pd.Series, equity: float) -> dict:
     """ATR 기반 손절·목표, 1% 리스크 사이징 (Van Tharp 고정비율), 종목당 상한."""
     price = float(row["close"])
     atr_pct = float(row["atr_pct"]) if pd.notna(row["atr_pct"]) else 0.03
+    if CFG.exit_mode == "time":
+        # 목표·손절 없음(0) — 10일 보유. 손절 거리 기반 사이징 대신 종목당 같은 금액(상한)
+        qty = int(max(0, math.floor(CFG.position_cap(equity) / price)))
+        return {"entry_ref": round(price), "stop": 0, "target": 0, "qty": qty, "amount": round(qty * price),
+                "atr_pct": round(atr_pct * 100, 2), "hold_days": CFG.hold_days}
     stop = price * (1 - CFG.atr_stop_mult * atr_pct)
     target = price * (1 + CFG.atr_target_mult * atr_pct)
     risk_per_share = max(price - stop, price * 0.005)

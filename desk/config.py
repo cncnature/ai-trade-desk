@@ -50,6 +50,9 @@ class Config:
         return min(equity * self.max_weight, self.max_position_krw)
 
     max_positions: int = field(default_factory=lambda: _env("DESK_MAX_POS", 20, int))
+    # 청산 방식: time = 목표·손절 없이 hold_days 째 종가 (검증 규칙 그대로 — reports/exit_test.md: 목표·손절·추적 손절 모두 더 나빴음)
+    #            atr  = 2×ATR 손절 · 3×ATR 목표 · hold_days 시간청산 (예전 기본값)
+    exit_mode: str = field(default_factory=lambda: _env("DESK_EXIT", "time", str))
     atr_stop_mult: float = 2.0
     atr_target_mult: float = 3.0
     daily_loss_limit: float = 0.03       # 하루 -3% 넘으면 신규 매수 중지

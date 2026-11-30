@@ -5,6 +5,7 @@
 - 손절: 저가 ≤ 손절가 → min(시가, 손절가) 체결 (갭하락 반영)
 - 목표: 고가 ≥ 목표가 → max(시가, 목표가) 체결. 같은 날 둘 다 닿으면 손절로 본다(보수적)
 - 시간청산: 보유 hold_days 거래일 째 종가
+- 손절·목표 값이 0 이면 '없음' (exit_mode=time 기본: 검증 규칙대로 10일 보유만)
 """
 from __future__ import annotations
 
@@ -66,9 +67,9 @@ class PaperBroker:
                 continue
             p["days"] += 1
             exit_px, why = None, None
-            if b["low"] <= p["stop"]:
+            if p["stop"] and b["low"] <= p["stop"]:
                 exit_px, why = min(b["open"], p["stop"]), "손절"
-            elif b["high"] >= p["target"]:
+            elif p["target"] and b["high"] >= p["target"]:
                 exit_px, why = max(b["open"], p["target"]), "목표"
             elif p["days"] >= p["hold_days"]:
                 exit_px, why = b["close"], "시간청산"
@@ -99,6 +100,24 @@ class PaperBroker:
             pos["target"], pos["target_src"] = pos["entry"] * (1 + r["target_pct"] / 100), f"전체 {r['target_pct']:+g}%"
         if r.get("stop_pct") is not None and "stop_pct" not in pos:
             pos["stop"], pos["stop_src"] = pos["entry"] * (1 - abs(r["stop_pct"]) / 100), f"전체 -{abs(r['stop_pct']):g}%"
+
+    def adopt_exit_mode(self) -> bool:
+        """exit_mode=time 으로 바뀐 첫 실행에서 한 번: 전체 목표·손절 규칙과 보유 종목의 목표·손절을 '없음'으로.
+        (개별 종목에 수동으로 거는 목표·손절·즉시 청산은 계속 쓸 수 있다)"""
+        if CFG.exit_mode != "time" or self.s.get("exit_mode") == "time":
+            return False
+        self.rules().update({"target_pct": None, "stop_pct": None})
+        for p in self.s["positions"].values():
+            for k in ("target", "stop"):
+                p[k] = 0
+                p["atr_" + k] = 0
+                p.pop(k + "_src", None)
+                p.pop(k + "_pct", None)
+        for o in self.s["pending"]:
+            o["stop"] = o["target"] = 0
+        self.s["exit_mode"] = "time"
+        self.s["exit_mode_since"] = pd.Timestamp.now(tz="Asia/Seoul").strftime("%Y-%m-%d %H:%M")
+        return True
 
     def set_level(self, code: str, kind: str, pct: float | None) -> None:
         """kind: target|stop, pct=None 이면 ATR 기본값으로 되돌림(기록된 원래 값)."""
@@ -161,6 +180,7 @@ class PaperBroker:
             "trades": len(closed), "win_rate": round(len(wins) / len(closed) * 100, 1) if closed else None,
             "avg_ret_pct": round(sum(c["ret_pct"] for c in closed) / len(closed), 2) if closed else None,
             "positions": self.s["positions"], "pending": self.s["pending"], "rules": self.rules(),
+            "exit_mode": self.s.get("exit_mode", "atr"), "exit_mode_since": self.s.get("exit_mode_since"),
             "recent": closed[-15:][::-1], "curve": self.s["curve"][-250:],
             "bench": self.bench(),
         }

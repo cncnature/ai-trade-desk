@@ -298,3 +298,28 @@ def test_eval_collects_theme_leaders():
     keys = [L["key"] for L in run_eval.collect("2026-11-12")]
     assert "themes" in keys
     assert "themes" not in [L["key"] for L in run_eval.collect("2026-11-13")]
+
+
+def test_time_exit_mode_ignores_swings_and_migrates(monkeypatch):
+    """exit_mode=time: 목표·손절 0 = 없음 → 급등·급락에도 보유, hold 째 종가 청산. 기존 장부는 한 번 이전."""
+    import pandas as pd
+
+    from desk import score
+
+    monkeypatch.setattr(CFG, "exit_mode", "time")
+    row = pd.Series({"close": 10_000.0, "atr_pct": 0.03})
+    plan = score.plan_trade(row, 200_000_000)
+    assert plan["stop"] == 0 and plan["target"] == 0 and plan["qty"] == 1000  # 종목당 1,000만 원
+    b = PaperBroker(equity=1_000_000)
+    b.s["rules"] = {"target_pct": 5.0, "stop_pct": None}
+    b.s["positions"]["000009"] = {"name": "기존", "qty": 1, "entry": 100, "entry_date": "d0", "days": 0,
+                                  "stop": 90, "target": 105, "hold_days": 10, "target_src": "전체 +5%"}
+    assert b.adopt_exit_mode() and not b.adopt_exit_mode()  # 한 번만
+    assert b.rules()["target_pct"] is None and b.s["positions"]["000009"]["target"] == 0
+    del b.s["positions"]["000009"]
+    b.queue([{**_pick(hold=3), "stop": 0, "target": 0}])
+    b.process_day("d1", {"000001": {"open": 100, "high": 130, "low": 70, "close": 100}}, 0.0)
+    ev = b.process_day("d2", {"000001": {"open": 100, "high": 140, "low": 60, "close": 100}}, 0.0)
+    assert not [e for e in ev if e["type"] == "SELL"]
+    ev = b.process_day("d3", {"000001": {"open": 100, "high": 101, "low": 99, "close": 103}}, 0.0)
+    assert ev[0]["reason"] == "시간청산" and ev[0]["exit"] == 103

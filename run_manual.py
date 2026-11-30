@@ -57,7 +57,7 @@ def run(title: str, src=None) -> tuple[bool, str]:
         r = b.rules()
         if cmd == "RESET":
             r["target_pct"] = r["stop_pct"] = None
-            lines.append("앞으로 사는 종목: ATR 기본 목표·손절")
+            lines.append("앞으로 사는 종목: 기본값 (" + ("목표·손절 없이 10일 보유" if CFG.exit_mode == "time" else "ATR 목표·손절") + ")")
         else:
             r["target_pct" if cmd == "TARGET" else "stop_pct"] = pct
             lines.append(f"앞으로 사는 종목 기본 {'목표' if cmd == 'TARGET' else '손절'}: {pct:+g}%")
@@ -77,9 +77,12 @@ def run(title: str, src=None) -> tuple[bool, str]:
         else:
             b.set_level(c, "target" if cmd == "TARGET" else "stop", pct)
         px = price_now(src, c)
-        msg = f"{p['name']}({c}) 목표 {p['target']:,.0f} · 손절 {p['stop']:,.0f}"
-        if px is not None and (px >= p["target"] or px <= p["stop"]):
-            why = "목표" if px >= p["target"] else "손절"
+        lv = lambda v: f"{v:,.0f}" if v else "없음"  # noqa: E731
+        msg = f"{p['name']}({c}) 목표 {lv(p['target'])} · 손절 {lv(p['stop'])}"
+        hit_t = bool(p["target"]) and px is not None and px >= p["target"]
+        hit_s = bool(p["stop"]) and px is not None and px <= p["stop"]
+        if hit_t or hit_s:
+            why = "목표" if hit_t else "손절"
             rec = b.close_now(c, px, now, CFG.cost_roundtrip, f"{why}(설정 즉시)")
             msg += f" → 현재가 {px:,.0f} 이 이미 {why}선을 넘어 바로 청산 {rec['ret_pct']:+.2f}%"
         lines.append(msg)
