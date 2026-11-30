@@ -396,7 +396,7 @@ def test_scalp_trade_entry_types():
 def test_scalp_grade_cutline():
     from desk import scalp
 
-    mk = lambda t, net=-0.001: {"t": t, "net": net, "t_explore": t, "ex_explore": -0.001, "ex_confirm": -0.001, "net_confirm": -0.001}  # noqa: E731
+    mk = lambda t, net=-0.001: {"t": t, "net": net, "events": 500, "t_explore": t, "ex_explore": -0.001, "ex_confirm": -0.001, "net_confirm": -0.001}  # noqa: E731
     assert scalp.grade("X", {"N": mk(-1.5), "1": mk(-5)}, False) == "near"      # 최선 매도 시점 기준
     assert scalp.grade("X", {"N": mk(-2.5)}, False) == "weak"
     assert scalp.grade("X", {"N": mk(-3.5)}, False) == "avoid"
