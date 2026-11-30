@@ -4,6 +4,7 @@
 #   07:30/07:50/08:10 AITradeDesk_FlowExport      flow.db -> data/flow -> morning analysis (pushes once, as soon as new flow arrives;
 #                                                 at 08:10 sends a signal with yesterday's flow if none arrived)
 #   07:45/08:00/08:20 AITradeDesk_V9MorningExport morning_pdf.db -> docs/data/v9_morning.json (only when changed)
+#   07:00~20:00 매시   AITradeDesk_KickScalp       -> scalp (단타 가이더 시간별 갱신, 09시는 시가 확인 위해 09:05)
 #   16:05             AITradeDesk_KickClose       -> close-quotes workflow
 #   20:15             AITradeDesk_KickEval        -> evening-eval workflow
 # Run from the repo folder:  powershell -ExecutionPolicy Bypass -File pc\install_task.ps1
@@ -16,6 +17,7 @@ $tasks = @(
   @("AITradeDesk_ThemesExport",   "pc\export_themes.py",       @("07:25")),
   @("AITradeDesk_FlowExport",     "pc\export_flow.py",         @("07:30","07:50","08:10")),
   @("AITradeDesk_V9MorningExport","pc\export_v9_morning.py",   @("07:45","08:00","08:20")),
+  @("AITradeDesk_KickScalp",      "pc\kick.py scalp",          @("07:00","08:00","09:05","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00")),
   @("AITradeDesk_KickClose",      "pc\kick.py close",          @("16:05")),
   @("AITradeDesk_KickEval",       "pc\kick.py eval",           @("20:15"))
 )

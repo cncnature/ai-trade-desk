@@ -1,0 +1,46 @@
+name: scalp-hourly
+
+# ⚡ 단타 가이더 시간별 갱신 (평일 07:00~20:00 KST). 서버 PC 가 매시 kick/scalp 를 바꿔 바로 시작시키고, 예약은 예비.
+on:
+  push:
+    branches: [main]
+    paths: ["kick/scalp"]
+  schedule:
+    - cron: "5 22-23 * * 0-4"
+    - cron: "5 0-11 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scalp-hourly
+  cancel-in-progress: true
+
+jobs:
+  hourly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 갱신
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python run_scalp.py --hourly
+      - name: 커밋
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          git add docs/data/scalp_live.json state/scalp_alerts.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "scalp: $(TZ=Asia/Seoul date '+%F %H:%M')"
+          git pull --rebase -q origin main
+          git push

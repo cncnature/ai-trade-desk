@@ -38,11 +38,13 @@ jobs:
         run: |
           python run_eval.py
           python run_close.py
+          python run_scalp.py --eval || echo "단타 가이더 평가 실패"
       - name: 결과 커밋
         run: |
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
           git add docs/data/eval.json docs/data/close.json state/eval_rows.json
+          git add docs/data/scalp_eval.json state/scalp_log.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "eval: $(TZ=Asia/Seoul date +%F)"
           git pull --rebase -q origin main

@@ -83,6 +83,15 @@ details summary{cursor:pointer;color:var(--mute);font-size:12px}
     <div class="cards" id="thbox"></div>
   </section>
 
+  <section id="sc" style="display:none">
+    <h2>⚡ 단타 가이더 · 1~3일 (스스로 고르고 강등하는 기법 21가지)</h2>
+    <p class="rule" id="scnote"></p>
+    <div class="card" id="schead"></div>
+    <div class="cards" id="scboard" style="margin-top:14px"></div>
+    <details style="margin-top:14px"><summary class="meta">기법별 검증·실전 성적 (21변형)</summary><div class="scroll"><table id="scrules"></table></div></details>
+    <details style="margin-top:8px"><summary class="meta">스스로 바꾼 기록</summary><div id="scchg" class="meta"></div></details>
+  </section>
+
   <section id="health">
     <h2>시스템 점검 · 어디가 막혔나</h2>
     <p class="rule">평일 기준 각 단계가 예정 시각까지 오늘 결과를 냈는지 GitHub 기록과 데이터 파일로 확인합니다. 페이지를 열 때마다 다시 점검합니다.</p>
@@ -203,6 +212,22 @@ fetch('data/weather.json',{cache:'no-store'}).then(r=>r.json()).then(w=>{
     ${Object.entries(w.by_weather).map(([k,v])=>{const o=(w.own||{})[k];return `<tr style="${k===w.name?'font-weight:600':''}"><td>${k}${k===w.name?' ← 오늘':''}</td><td class="r num">${v.n}</td><td class="r num">${P(v.gap)}</td><td class="r num ${cls(v.oc)}">${P(v.oc)}</td><td class="r num">${v.t_oc==null?'—':v.t_oc.toFixed(2)}</td><td class="r num">${v.up_oc==null?'—':Math.round(v.up_oc*100)+'%'}</td><td class="r num">${o?`${P(o.mean)} (${o.days}일)`:'—'}</td></tr>`;}).join('')}</table></div>
     <div class="meta">예측력(모형에 안 쓴 ${m.n_test}일): 갭 방향 적중 ${Math.round(m.hit*100)}% · 상관 ${m.r.toFixed(2)} · 평균 오차 ${(m.mae*100).toFixed(2)}%p · 예상 갭과 시가→종가 상관 ${m.r_oc.toFixed(2)} — 갭만 예상하고 시가 이후 흐름은 예측하지 못합니다.</div>
     <div class="meta">참고(모형에 안 씀): ${Object.entries(w.ref).map(([k,v])=>v.error?`${k} —`:`${k} ${k==='VIX'?v.close.toFixed(1):''} ${P(v.chg)}`).join(' · ')}</div>`;
+}).catch(()=>{});
+Promise.all([fetch('data/scalp.json',{cache:'no-store'}).then(r=>r.json()),fetch('data/scalp_live.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({items:{}}))]).then(([s,lv])=>{
+  const P=x=>x==null?'—':pct(x*100), HL={N:'다음 날 시가',1:'1일',2:'2일',3:'3일'};
+  $('sc').style.display='';
+  $('scnote').textContent=`기준일 ${s.asof} · 분석 ${s.generated}${lv.at&&lv.asof===s.asof?` · 가격 갱신 ${lv.at}`:''} · 검증 기간 ${s.period[0]}~${s.period[1]} (확인 구간 ${s.confirm_from}~) · 통과 기준: ${s.gate}. 아침 분석 후 평일 07~20시 매시 가격 갱신, 20시 이후 실전 채점·다음 아침 스스로 판단.`;
+  const c=s.champion;
+  $('schead').style.borderColor=c?'var(--ok)':'var(--line)';
+  $('schead').innerHTML=c?`<div class="nm">⭐ 추천 기법: ${c.label} · ${c.hlabel} 매도</div><div class="meta">과거 순수익 ${P(c.stats.net)} · 수익 비율 ${Math.round(c.stats.hit*100)}% · 코스피 대비 ${P(c.stats.ex)} (t ${c.stats.t.toFixed(2)}) · 확인 구간 ${P(c.stats.net_confirm)} · 신호 ${fmt(c.stats.events)}건</div>`
+    :`<div class="nm">관찰 모드 — 매수 추천 없음</div><div class="meta">21개 기법 모두 통과 기준(비용 뺀 순수익 + 코스피 대비 우위가 우연이 아닐 것)을 넘지 못했습니다. 아래 후보는 '조건이 만들어지는 종목'일 뿐 매수 신호가 아닙니다. 실전 채점이 쌓이며 매일 다시 판단합니다.</div>`;
+  const odds=o=>['1','2','3'].map(h=>o[h]?`${h}일 ${Math.round(o[h].hit*100)}% (${P(o[h].net)})`:'').filter(Boolean).join(' · ');
+  const col=lab=>{const xs=s.board[lab]||[];return `<div class="card"><div class="nm">${lab} <span class="meta">${xs.length}종목</span></div>${xs.length?`<div class="scroll"><table style="border:0">${xs.slice(0,25).map(x=>{const L=(lv.items||{})[x.code]||{};return `<tr><td>${x.champ?'⭐':''}${x.name}<span class="meta num"> ${x.code}</span><div class="meta">${x.rule}${x.reach!=null?` · 즉시 도달 ${Math.round(x.reach*100)}%`:''}</div>${lab==='즉시'?`<div class="meta">${x.how||''} · 과거 수익 비율 ${odds(x.odds)}</div>`:''}${L.status?`<div class="meta"><b>${L.status}</b></div>`:''}${L.prov_stage!=null&&lab!=='즉시'?`<div class="meta">장중 잠정 ${L.prov_stage===0?'즉시':'D-'+L.prov_stage}</div>`:''}</td><td class="r num">${fmt(L.cur||x.close)}<div class="${cls(L.intraday?L.chg:x.chg)}">${pct((L.intraday?L.chg:x.chg)*100)}</div></td></tr>`;}).join('')}</table></div>`:'<div class="meta">없음</div>'}</div>`;};
+  $('scboard').innerHTML=['즉시','D-1','D-2','D-3'].map(col).join('');
+  $('scrules').innerHTML=`<tr><th>기법</th><th>매도</th><th class="r">신호</th><th class="r">순수익</th><th class="r">수익 비율</th><th class="r">코스피 대비 (t)</th><th class="r">확인 구간 순수익</th><th class="r">실전</th><th>상태</th></tr>`+
+    s.rules.map(r=>{const best=Object.entries(r.stats).filter(([h,v])=>h!=='reach'&&v).sort((a,b)=>(b[1].t||-9)-(a[1].t||-9))[0];if(!best)return '';const [h,v]=best, L=(r.live||{})[h];
+      return `<tr style="${r.active?'':'opacity:.55'}"><td>${r.label}</td><td>${HL[h]}</td><td class="r num">${fmt(v.events)}</td><td class="r num ${cls(v.net)}">${P(v.net)}</td><td class="r num">${Math.round(v.hit*100)}%</td><td class="r num">${P(v.ex)} (${v.t==null?'—':v.t.toFixed(2)})</td><td class="r num ${cls(v.net_confirm)}">${P(v.net_confirm)}</td><td class="r num">${L?`${L.days}일 ${P(L.net)}`:'—'}</td><td>${r.banned?'⛔ 강등':Object.values(r.pass).some(Boolean)?'✅ 통과':r.active?'관찰':'대기 변수'}</td></tr>`;}).join('');
+  $('scchg').innerHTML=(s.changes||[]).map(x=>`${x.date} · ${x.text}`).join('<br>')||'아직 없음';
 }).catch(()=>{});
 fetch('data/themes.json',{cache:'no-store'}).then(r=>r.json()).then(t=>{
   $('th').style.display='';

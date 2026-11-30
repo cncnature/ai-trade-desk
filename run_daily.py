@@ -130,6 +130,14 @@ def main() -> int:
     paper.s["pending"] = []
     paper.queue(picks)
     paper.save()
+    # ── ⚡ 단타 가이더: 21변형 평가 → 스스로 판단(대표 변수·강등·추천 기법) → 단계별 후보판 ──
+    if CFG.data_source != "synthetic":
+        try:
+            from desk import scalp
+            sc = scalp.build(frames, src.ohlcv("KOSPI", CFG.history_days), names, asof, today_kst.strftime("%Y-%m-%d"), today_kst.weekday())
+            print(f"단타 가이더: {sc['mode']} · 즉시 {len(sc['board']['즉시'])} · D-1 {len(sc['board']['D-1'])}")
+        except Exception as ex:
+            print(f"단타 가이더 실패: {type(ex).__name__}: {ex}")
     paper.mark_index({d.strftime("%Y-%m-%d"): float(v) for d, v in kospi.items()},
                       {d.strftime("%Y-%m-%d"): float(v) for d, v in kosdaq.items()})
     paper.save()

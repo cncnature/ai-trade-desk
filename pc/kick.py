@@ -4,6 +4,7 @@
     python pc\\kick.py close        # 종가 수집 (16:05)
     python pc\\kick.py eval         # 저녁 평가 (20:15)
     python pc\\kick.py dividends    # 배당 공시 수집 (06:30)
+    python pc\\kick.py scalp        # 단타 가이더 시간별 갱신 (07:00~20:00 매시)
 """
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-NAMES = {"close", "eval", "dividends"}
+NAMES = {"close", "eval", "dividends", "scalp"}
 
 
 def git(*a: str) -> None:

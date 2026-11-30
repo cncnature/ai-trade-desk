@@ -336,3 +336,58 @@ def test_time_exit_extends_when_still_candidate(monkeypatch):
     b.process_day("d3", bar, 0.0, keep=set())
     ev = b.process_day("d4", bar, 0.0, keep=set())  # 후보에서 빠지면 다음 만기에 매도
     assert ev[0]["type"] == "SELL" and ev[0]["reason"] == "시간청산"
+
+
+def test_scalp_guide_build_hourly_eval(monkeypatch):
+    """단타 가이더: 평가→판단→후보판, 시간별 갱신, 저녁 채점이 끝까지 돈다 (합성 자료라 통과 기법은 기대하지 않음)."""
+    import pandas as pd
+
+    import run_scalp
+    from desk import scalp
+    from desk.data import SyntheticSource
+
+    CFG.ensure_dirs()
+    monkeypatch.setattr(scalp, "LIQ", 0)
+    src = SyntheticSource(n_days=400)
+    u = src.universe(40)
+    frames = {s.code: src.ohlcv(s.code, 400).join(src.flow(s.code, 400), how="left") for s in u}
+    names = {s.code: (s.name, s.market) for s in u}
+    asof = str(next(iter(frames.values())).index[-1].date())
+    out = scalp.build(frames, src.ohlcv("KOSPI", 400), names, asof, asof, 0)
+    assert out["mode"] in ("추천", "관찰") and len(out["rules"]) == len(scalp.all_variants()) == 21
+    assert set(out["board"]) == {"즉시", "D-1", "D-2", "D-3"}
+    for lab, xs in out["board"].items():
+        for x in xs:
+            assert x["stage"] == {"즉시": 0, "D-1": 1, "D-2": 2, "D-3": 3}[lab]
+    # 손으로 만든 '즉시' 기록을 채점: 시가 매수형은 다음 날 시가→종가
+    code = u[0].code
+    df = frames[code]
+    d0 = str(df.index[-6].date())
+    scalp._save("scalp_log.json", [{"date": d0, "v": "LEAD", "code": code, "name": "x", "ref": 1, "entry": "open"}])
+
+    class Src:
+        def ohlcv(self, c, n):
+            return src.ohlcv(c, n)
+    res = run_scalp.evaluate(Src(), send=False)
+    i = list(df.index).index(pd.Timestamp(d0))
+    exp = df["close"].iloc[i + 1] / df["open"].iloc[i + 1] - 1 - scalp.COST
+    g = [x for x in res["graded"] if x["h"] == "1"][0]
+    assert abs(g["ret"] - exp) < 1e-9
+    live = run_scalp.hourly(Src(), send=False)
+    assert "items" in live
+
+
+def test_scalp_trade_entry_types():
+    import numpy as np
+
+    from desk import scalp
+
+    o = np.array([100, 100, 104, 106.0])
+    h = np.array([101, 110, 108, 107.0])
+    l = np.array([99, 99, 103, 105.0])
+    c = np.array([100, 105, 107, 106.0])
+    vb = scalp.trade(o, h, l, c, 0, "stop", k_range=1.0)   # 내일 시가 100 + 1 = 101 돌파 → 101 매수
+    assert vb["px"] == 101 and abs(vb["1"] - (105 / 101 - 1 - scalp.COST)) < 1e-12 and abs(vb["N"] - (104 / 101 - 1 - scalp.COST)) < 1e-12
+    assert scalp.trade(o, h, l, c, 0, "stop", level=200.0) is None   # 안 닿으면 거래 없음
+    cl = scalp.trade(o, h, l, c, 1, "close")   # 종가 105 매수 → 다음 날 시가 104, 1일째 종가 107
+    assert cl["px"] == 105 and abs(cl["N"] - (104 / 105 - 1 - scalp.COST)) < 1e-12 and abs(cl["1"] - (107 / 105 - 1 - scalp.COST)) < 1e-12
