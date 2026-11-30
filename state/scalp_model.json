@@ -12,7 +12,8 @@
   "LIMIT": "LIMIT",
   "PULL": "PULL",
   "BNF": "BNF",
-  "RSI2": "RSI2"
+  "RSI2": "RSI2",
+  "VCP": "VCP"
  },
  "banned": {},
  "champion": null,
