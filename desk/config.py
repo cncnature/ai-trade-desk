@@ -53,6 +53,9 @@ class Config:
     # 청산 방식: time = 목표·손절 없이 hold_days 째 종가 (검증 규칙 그대로 — reports/exit_test.md: 목표·손절·추적 손절 모두 더 나빴음)
     #            atr  = 2×ATR 손절 · 3×ATR 목표 · hold_days 시간청산 (예전 기본값)
     exit_mode: str = field(default_factory=lambda: _env("DESK_EXIT", "time", str))
+    # 10일 시간청산 날 그 종목이 아직 후보(상위 20)면 팔지 않고 10일 더 보유 — 같은 종목을 팔았다 다시 사는 비용 절약
+    # (reports/hold_test.md: 같은 20일 기준 +0.25%p, t 2.59, 탐색·확인 모두 플러스. 단 시작점 10 표본에선 차이 작음)
+    extend_if_candidate: bool = field(default_factory=lambda: _env("DESK_EXTEND", True, bool))
     atr_stop_mult: float = 2.0
     atr_target_mult: float = 3.0
     daily_loss_limit: float = 0.03       # 하루 -3% 넘으면 신규 매수 중지

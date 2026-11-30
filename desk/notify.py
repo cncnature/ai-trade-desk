@@ -25,6 +25,8 @@ def daily_message(asof: str, validation: dict, picks: list[dict], paper: dict, e
     for e in events:
         if e["type"] == "SELL":
             lines.append(f"↩ 청산 {e['name']} {e['ret_pct']:+.2f}% ({e['reason']})")
+        elif e["type"] == "EXTEND":
+            lines.append(f"⏩ 보유 연장 {e['name']} (아직 후보 · {e['times']}회째 · 현재 {e['ret_pct']:+.2f}%)")
         else:
             lines.append(f"↪ 매수 체결 {e['name']} {e['qty']}주 @ {e['price']:,}")
     lines.append(f"모의 자산 {paper['equity']:,}원 ({paper['total_ret_pct']:+.2f}%) · 청산 {paper['trades']}건")

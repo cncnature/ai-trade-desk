@@ -125,7 +125,7 @@ def main() -> int:
                 r = df.iloc[-1]
                 bars[code] = {"open": float(r["open"]), "high": float(r["high"]),
                               "low": float(r["low"]), "close": float(r["close"])}
-        events = paper.process_day(asof, bars, CFG.cost_roundtrip)
+        events = paper.process_day(asof, bars, CFG.cost_roundtrip, keep={p["code"] for p in picks})
     # 내일 시가 주문은 매 실행마다 최신 후보로 다시 등록한다 (같은 날 재실행해도 주문이 빠지지 않게)
     paper.s["pending"] = []
     paper.queue(picks)

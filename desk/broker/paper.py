@@ -4,7 +4,7 @@
 - 신호일 t 장 마감 후 주문 생성 → t+1 시가 체결
 - 손절: 저가 ≤ 손절가 → min(시가, 손절가) 체결 (갭하락 반영)
 - 목표: 고가 ≥ 목표가 → max(시가, 목표가) 체결. 같은 날 둘 다 닿으면 손절로 본다(보수적)
-- 시간청산: 보유 hold_days 거래일 째 종가
+- 시간청산: 보유 hold_days 거래일 째 종가 — 단, 그날 후보(keep)에 아직 있으면 팔지 않고 hold_days 를 새로 시작(연장)
 - 손절·목표 값이 0 이면 '없음' (exit_mode=time 기본: 검증 규칙대로 10일 보유만)
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ class PaperBroker:
         self.path.write_text(json.dumps(self.s, ensure_ascii=False, indent=1))
 
     # ── 하루 처리 (bars: code → {date, open, high, low, close}) ──
-    def process_day(self, day: str, bars: dict[str, dict], cost: float) -> list[dict]:
+    def process_day(self, day: str, bars: dict[str, dict], cost: float, keep: set[str] | None = None) -> list[dict]:
         events = []
         half = cost / 2
         # 1) 어제 만든 주문을 오늘 시가로 체결
@@ -72,6 +72,13 @@ class PaperBroker:
             elif p["target"] and b["high"] >= p["target"]:
                 exit_px, why = max(b["open"], p["target"]), "목표"
             elif p["days"] >= p["hold_days"]:
+                if keep and code in keep and CFG.extend_if_candidate:
+                    p["days"] = 0
+                    p["extended"] = p.get("extended", 0) + 1
+                    p["last"] = b["close"]
+                    events.append({"type": "EXTEND", "code": code, "name": p["name"], "times": p["extended"],
+                                   "ret_pct": round((b["close"] / p["entry"] - 1) * 100, 2)})
+                    continue
                 exit_px, why = b["close"], "시간청산"
             if exit_px is not None:
                 self.s["cash"] += p["qty"] * exit_px * (1 - half)

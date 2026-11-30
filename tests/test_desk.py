@@ -323,3 +323,16 @@ def test_time_exit_mode_ignores_swings_and_migrates(monkeypatch):
     assert not [e for e in ev if e["type"] == "SELL"]
     ev = b.process_day("d3", {"000001": {"open": 100, "high": 101, "low": 99, "close": 103}}, 0.0)
     assert ev[0]["reason"] == "시간청산" and ev[0]["exit"] == 103
+
+
+def test_time_exit_extends_when_still_candidate(monkeypatch):
+    monkeypatch.setattr(CFG, "extend_if_candidate", True)
+    b = PaperBroker(equity=1_000_000)
+    b.queue([{**_pick(hold=2), "stop": 0, "target": 0}])
+    bar = {"000001": {"open": 100, "high": 101, "low": 99, "close": 100}}
+    b.process_day("d1", bar, 0.0, keep={"000001"})
+    ev = b.process_day("d2", bar, 0.0, keep={"000001"})
+    assert ev[0]["type"] == "EXTEND" and "000001" in b.s["positions"] and b.s["positions"]["000001"]["days"] == 0
+    b.process_day("d3", bar, 0.0, keep=set())
+    ev = b.process_day("d4", bar, 0.0, keep=set())  # 후보에서 빠지면 다음 만기에 매도
+    assert ev[0]["type"] == "SELL" and ev[0]["reason"] == "시간청산"
