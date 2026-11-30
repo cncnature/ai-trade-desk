@@ -391,3 +391,13 @@ def test_scalp_trade_entry_types():
     assert scalp.trade(o, h, l, c, 0, "stop", level=200.0) is None   # 안 닿으면 거래 없음
     cl = scalp.trade(o, h, l, c, 1, "close")   # 종가 105 매수 → 다음 날 시가 104, 1일째 종가 107
     assert cl["px"] == 105 and abs(cl["N"] - (104 / 105 - 1 - scalp.COST)) < 1e-12 and abs(cl["1"] - (107 / 105 - 1 - scalp.COST)) < 1e-12
+
+
+def test_scalp_grade_cutline():
+    from desk import scalp
+
+    mk = lambda t, net=-0.001: {"t": t, "net": net, "t_explore": t, "ex_explore": -0.001, "ex_confirm": -0.001, "net_confirm": -0.001}  # noqa: E731
+    assert scalp.grade("X", {"N": mk(-1.5), "1": mk(-5)}, False) == "near"      # 최선 매도 시점 기준
+    assert scalp.grade("X", {"N": mk(-2.5)}, False) == "weak"
+    assert scalp.grade("X", {"N": mk(-3.5)}, False) == "avoid"
+    assert scalp.grade("X", {"N": mk(-1.0)}, True) == "avoid"                   # 강등은 숨김

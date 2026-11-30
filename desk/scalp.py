@@ -60,6 +60,30 @@ CONFIRM = 120
 T_GATE = 3.25
 LIVE_MIN_DAYS, BAN_DAYS = 20, 60
 STAGES = {0: "즉시", 1: "D-1", 2: "D-2", 3: "D-3"}
+# 추천 커트라인 (사전 등록 2026-11-30): 기법의 '가장 나은 매도 시점' 성적으로 등급을 매긴다
+#   ✅ 통과  passes()                         — 추천 기법 후보
+#   🟡 근접  최선 t > −2 (손실이 우연 수준)
+#   ⚪ 약함  −3 < 최선 t ≤ −2
+#   ⛔ 회피  최선 t ≤ −3 (확실한 손실) 또는 강등 → 후보판에서 숨기고 개수만 표시 (채점은 계속해 다시 올라올 수 있음)
+# 같은 등급 안 순위: 추천 기법 > 외국인 보유율 상위 20%(유일하게 검증 통과한 종목 성격) > 즉시 도달 확률 > 과거 순수익 > 거래대금
+BOARD_TOP = 10
+GRADES = {"pass": ("✅ 통과", 0), "near": ("🟡 근접", 1), "weak": ("⚪ 약함", 2), "avoid": ("⛔ 회피", 3)}
+
+
+def best_h(stats: dict) -> tuple[str | None, dict | None]:
+    xs = [(hz, s) for hz, s in stats.items() if hz in HS and s and s.get("t") is not None]
+    return max(xs, key=lambda x: x[1]["t"]) if xs else (None, None)
+
+
+def grade(v: str, stats: dict, banned: bool) -> str:
+    if banned:
+        return "avoid"
+    if any(passes(stats.get(hz)) for hz in HS):
+        return "pass"
+    _, s = best_h(stats)
+    if s is None:
+        return "weak"
+    return "near" if s["t"] > -2 else "weak" if s["t"] > -3 else "avoid"
 
 
 def vid(rule: str, p: int) -> str:
@@ -357,11 +381,18 @@ def build(frames: dict[str, pd.DataFrame], kospi: pd.DataFrame, names: dict, aso
             k = int(s)
             S = ev["stats"][v]
             entry = RULES[r]["entry"]
+            g = grade(v, S, v in model["banned"])
+            bh, bs = best_h(S)
+            qa = q80.get(df.index[-1])
+            hold = last.get("frgn_hold_pct")
             item = {"code": code, "name": names.get(code, (code, ""))[0], "v": v, "rule": vlabel(v), "stage": k, "entry": entry,
                     "close": float(last["close"]), "high": float(last["high"]), "chg": float(last["close"] / df["close"].iloc[-2] - 1),
                     "value": val, "reach": S["reach"].get(str(k)) if k else None,
                     "odds": {hz: ({"hit": S[hz]["hit"], "net": S[hz]["net"]} if S.get(hz) else None) for hz in HS},
-                    "champ": bool(champ and champ["v"] == v), "banned": v in model["banned"]}
+                    "champ": bool(champ and champ["v"] == v), "banned": v in model["banned"],
+                    "grade": g, "badge": GRADES[g][0], "best_h": bh, "best_net": bs["net"] if bs else None,
+                    "best_t": bs["t"] if bs else None,
+                    "quality": bool(hold == hold and qa == qa and hold is not None and qa is not None and hold >= qa)}
             if "k_range" in sig[v]:
                 item["k_range"] = float(sig[v]["k_range"].iloc[-1])
                 item["how"] = f"내일 시가 + {item['k_range']:,.0f}원 돌파 시 매수"
@@ -376,8 +407,17 @@ def build(frames: dict[str, pd.DataFrame], kospi: pd.DataFrame, names: dict, aso
             if k == 0 and (asof, v, code) not in have:
                 log.append({"date": asof, "v": v, "code": code, "name": item["name"], "ref": item["close"], "entry": entry,
                             "k_range": item.get("k_range"), "level": item.get("level"), "champ": item["champ"]})
+    hidden = {}
     for lab in board:
-        board[lab] = sorted(board[lab], key=lambda x: (not x["champ"], -(x["reach"] or 0), -x["value"]))[:40]
+        shown = [x for x in board[lab] if x["grade"] != "avoid"]
+        hid = [x for x in board[lab] if x["grade"] == "avoid"]
+        hidden[lab] = {"n": len(hid), "rules": sorted({x["rule"] for x in hid})}
+        shown.sort(key=lambda x: (GRADES[x["grade"]][1], not x["champ"], not x["quality"], -(x["reach"] or 0),
+                                  -(x["best_net"] if x["best_net"] is not None else -9), -x["value"]))
+        for i, x in enumerate(shown[:BOARD_TOP]):
+            x["rank"] = i + 1
+        board[lab] = shown[:BOARD_TOP]
+        hidden[lab]["cut"] = max(0, len(shown) - BOARD_TOP)
     _save("scalp_log.json", log[-6000:])
     out = {"asof": asof, "generated": pd.Timestamp.now(tz="Asia/Seoul").strftime("%Y-%m-%d %H:%M"),
            "mode": "추천" if champ else "관찰",
@@ -387,9 +427,12 @@ def build(frames: dict[str, pd.DataFrame], kospi: pd.DataFrame, names: dict, aso
            "period": ev["period"], "confirm_from": ev["confirm_from"],
            "rules": [{"v": v, "rule": rule_of(v), "label": vlabel(v), "entry": RULES[rule_of(v)]["entry"],
                       "active": model["active"].get(rule_of(v)) == v, "banned": model["banned"].get(v),
-                      "stats": ev["stats"][v], "live": model["live"].get(v, {}), "pass": {hz: passes(ev["stats"][v].get(hz)) for hz in HS}}
+                      "stats": ev["stats"][v], "live": model["live"].get(v, {}), "pass": {hz: passes(ev["stats"][v].get(hz)) for hz in HS},
+                      "grade": GRADES[grade(v, ev["stats"][v], v in model["banned"])][0]}
                      for v in all_variants()],
-           "board": board, "changes": model["changes"][:15]}
+           "board": board, "hidden": hidden, "changes": model["changes"][:15],
+           "cutline": "⛔ 회피(검증 최선 t ≤ −3·강등) 숨김 · 칸마다 상위 10 · 순위 = 등급 > 추천 기법 > 외국인 보유율 상위 20% > 도달 확률 > 과거 순수익 > 거래대금",
+           "grades": {v: grade(v, ev["stats"][v], v in model["banned"]) for v in all_variants()}}
     (CFG.docs_data_dir / "scalp.json").write_text(json.dumps(out, ensure_ascii=False, default=float), encoding="utf-8")
     return out
 
@@ -428,8 +471,11 @@ def text(s: dict, live: dict | None = None, head: str = "⚡ 단타 가이더") 
             lv = (live or {}).get(x["code"]) or {}
             extra = f" [{lv['status']}]" if lv.get("status") else ""
             r = f" 도달 {x['reach'] * 100:.0f}%" if x.get("reach") else ""
-            return f"{'⭐' if x['champ'] else ''}{x['name']}{r}{extra}"
-        L.append(f"{lab} ({len(xs)}): " + ", ".join(one(x) for x in xs[:8]) + (" 외" if len(xs) > 8 else ""))
+            return f"{x.get('rank', '')}.{'⭐' if x['champ'] else ''}{x['name']}{' 🛡' if x.get('quality') else ''} {x.get('badge', '')}{r}{extra}"
+        L.append(f"{lab}: " + ", ".join(one(x) for x in xs[:5]))
+    hd = sum((s.get("hidden") or {}).get(lab, {}).get("n", 0) for lab in ("즉시", "D-1", "D-2", "D-3"))
+    if hd:
+        L.append(f"⛔ 검증상 손실 기법 해당 {hd}종목은 숨김")
     if s.get("changes"):
         L.append("최근 스스로 바꾼 점: " + " / ".join(x["text"] for x in s["changes"][:3]))
     L.append("※ 모의 · 투자 권유 아님")
