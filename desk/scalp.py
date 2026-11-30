@@ -177,21 +177,34 @@ def signals(df: pd.DataFrame, q80: pd.Series | None, vrank: pd.Series | None) ->
     return out
 
 
-def vcp_stage(df: pd.DataFrame, ma: dict | None = None) -> pd.Series:
+VCP_LEVELS = {  # 사전 등록 2026-12-01 — 단계적으로 느슨하게 (L0 = 단타 가이더에 들어간 원본)
+    "L0": {"trend": "full", "dA": 0.12, "dC": 0.06, "order": "ABC", "dry": 0.60, "vol": 1.5},
+    "L1": {"trend": "full", "dA": 0.12, "dC": 0.08, "order": "ABC", "dry": 0.75, "vol": 1.5},
+    "L2": {"trend": "full", "dA": 0.10, "dC": 0.10, "order": "ABC", "dry": 0.90, "vol": 1.3},
+    "L3": {"trend": "ma",   "dA": 0.10, "dC": 0.10, "order": "C",   "dry": None, "vol": 1.2},
+    "L4": {"trend": "ma50_200", "dA": 0.0, "dC": 0.12, "order": "C", "dry": None, "vol": 1.2},
+}
+
+
+def vcp_stage(df: pd.DataFrame, ma: dict | None = None, level: str = "L0") -> pd.Series:
     """미너비니 VCP: 0=돌파 첫날, 1=피벗 3% 이내, 2=3~6% 아래, NaN=해당 없음. 수축·거래량은 전날까지로 판정."""
+    p = VCP_LEVELS[level]
     h, l, c, v = df["high"], df["low"], df["close"], df["volume"]
-    ma = ma or {}
-    m50 = c.rolling(50).mean()
-    m150, m200 = c.rolling(150).mean(), ma.get(200, c.rolling(200).mean())
-    trend = (c > m50) & (m50 > m150) & (m150 > m200) & (m200 > m200.shift(20)) \
-        & (c >= 1.25 * l.rolling(250, min_periods=200).min()) & (c >= 0.75 * h.rolling(250, min_periods=200).max())
+    m50, m150, m200 = c.rolling(50).mean(), c.rolling(150).mean(), c.rolling(200).mean()
+    if p["trend"] == "full":
+        trend = (c > m50) & (m50 > m150) & (m150 > m200) & (m200 > m200.shift(20)) \
+            & (c >= 1.25 * l.rolling(250, min_periods=200).min()) & (c >= 0.75 * h.rolling(250, min_periods=200).max())
+    elif p["trend"] == "ma":
+        trend = (c > m50) & (m50 > m150) & (m150 > m200)
+    else:
+        trend = (c > m50) & (m50 > m200)
     depth = lambda a, b: h.shift(a).rolling(b - a).max() / l.shift(a).rolling(b - a).min() - 1  # noqa: E731
     dA, dB, dC = depth(31, 61), depth(11, 31), depth(1, 11)
-    contract = (dA >= 0.12) & (dA > dB) & (dB > dC) & (dC <= 0.06)
-    dry = v.shift(1).rolling(10).mean() < 0.6 * v.shift(1).rolling(50).mean()
+    contract = (dA >= p["dA"]) & (dC <= p["dC"]) & ((dA > dB) & (dB > dC) if p["order"] == "ABC" else (dC < dB) & (dC < dA))
+    dry = (v.shift(1).rolling(10).mean() < p["dry"] * v.shift(1).rolling(50).mean()) if p["dry"] else True
     pivot = h.shift(1).rolling(10).max()
     setup = trend.shift(1, fill_value=False) & contract & dry
-    brk = setup & (c > pivot) & (v >= 1.5 * v.shift(1).rolling(50).mean())
+    brk = setup & (c > pivot) & (v >= p["vol"] * v.shift(1).rolling(50).mean())
     brk = brk & ~brk.shift(1, fill_value=False)
     gap = pivot / c - 1
     s = np.select([brk, setup & (gap >= 0) & (gap <= 0.03), setup & (gap > 0.03) & (gap <= 0.06)], [0, 1, 2], np.nan)
