@@ -1,0 +1,39 @@
+name: video-study
+# 기법 학습용: 유튜브 영상 → 장면 이미지 + 한국어 받아쓰기 (결과는 실행 산출물로만, 저장소에 넣지 않음)
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "영상 주소"
+        required: true
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q yt-dlp faster-whisper
+      - name: 받기
+        run: |
+          mkdir -p out/frames
+          yt-dlp -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 -o out/video.mp4 --write-info-json --write-auto-subs --sub-langs "ko.*" "${{ inputs.url }}"
+      - name: 장면·받아쓰기
+        run: |
+          ffmpeg -loglevel error -i out/video.mp4 -vf "fps=1,scale=960:-1" out/frames/t_%03d.jpg
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", compute_type="int8")
+          segs, info = m.transcribe("out/video.mp4", language="ko")
+          with open("out/transcript.txt", "w", encoding="utf-8") as f:
+              for s in segs:
+                  f.write(f"[{s.start:6.1f}-{s.end:6.1f}] {s.text.strip()}\n")
+          PY
+          cat out/transcript.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-study
+          path: out/
+          retention-days: 3
