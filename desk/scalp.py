@@ -16,11 +16,17 @@
   PULL  급등 후 눌림목: 최근 10일 내 +15%↑ 장대양봉(거래대금 상위 50위) 후 5일선~10일선 사이로 거래량 줄며 조정 — 국내 눌림목 관행
   BNF   25일선 이격 −15% 이하 역추세 — BNF(코테가와 다카시) 25일 이격도
   RSI2  200일선 위 + RSI(2) < 5 → 종가 매수 — Larry Connors
+  VCP   변동성 수축 패턴 돌파 — Mark Minervini (미국 투자대회 2회 우승, 2026-12-01 추가 · 사용자 제공 쇼츠 '돈이 만든 세계')
+        추세: 종가 > 50일선 > 150일선 > 200일선, 200일선 20일 전보다 상승, 52주 저점 +25% 이상, 52주 고점 −25% 이내
+        수축: 직전 60~31일 고저폭 ≥ 12% > 30~11일 고저폭 > 최근 10일 고저폭(≤ 6%)  (영상: 20% → 10% → 5% 안쪽)
+        거래량 마름: 최근 10일 평균 < 50일 평균의 60%
+        단계: D-2 = 수축 완성·피벗(최근 10일 고가) 3~6% 아래, D-1 = 3% 이내, 즉시 = 거래량 50일 평균 1.5배↑로 피벗 돌파 마감 첫날
+        미너비니 본인은 수 주 보유 스윙 — 여기서는 1~3일 채점, 긴 보유는 tools/vcp_test.py 에서 따로 확인
  체결: open=다음 장 시가 매수, close=그날 종가 매수, stop=다음 장 장중 그 가격 돌파 시 매수(안 닿으면 거래 없음)
  매도: N = 매수 다음 날 시가, 1·2·3 = 매수일 포함 1·2·3일째 종가(종가 매수는 다음 날부터 1·2·3일째) · 비용 왕복 0.25%
 
 '추천' 통과 조건 (사전 등록)
-  21변형 × 4매도 = 84개 검정 보정 → 탐색 구간(최근 120거래일 제외) 코스피 대비 초과 t ≥ 3.25
+  22변형 × 4매도 = 88개 검정 보정 → 탐색 구간(최근 120거래일 제외) 코스피 대비 초과 t ≥ 3.25
   + 탐색·확인 모두 코스피 대비 플러스 + 비용 뺀 순수익 전체·확인 모두 플러스 + 실전 강등 아님
   통과 기법이 없으면 '관찰 모드' — 후보는 보여 주되 매수라고 하지 않는다.
 강등: 실전(이 챕터 신호를 저녁마다 채점) 신호일 20일 이상에서 순수익 t ≤ −2 → 60일 제외
@@ -50,8 +56,9 @@ RULES = {
     "PULL":  {"label": "급등 후 눌림목", "unit": "", "grid": [0], "entry": "open"},
     "BNF":   {"label": "25일 이격 −15% 역추세 (BNF)", "unit": "", "grid": [0], "entry": "open"},
     "RSI2":  {"label": "RSI(2)<5 · 200일선 위 (코너스)", "unit": "", "grid": [0], "entry": "close"},
+    "VCP":   {"label": "VCP 변동성 수축 돌파 (미너비니)", "unit": "", "grid": [0], "entry": "open"},
 }
-STAGED = ("F", "FI", "PB", "BO")
+STAGED = ("F", "FI", "PB", "BO", "VCP")
 HS = ("N", "1", "2", "3")
 HLABEL = {"N": "다음 날 시가", "1": "1일", "2": "2일", "3": "3일"}
 COST = 0.0025
@@ -132,7 +139,7 @@ def signals(df: pd.DataFrame, q80: pd.Series | None, vrank: pd.Series | None) ->
     ma = {n: c.rolling(n).mean() for n in (5, 10, 20, 25, 60, 200)}
     vr = vrank.reindex(df.index) if vrank is not None else pd.Series(np.inf, index=df.index)
     rng = h - l
-    for rule in STAGED:
+    for rule in ("F", "FI", "PB", "BO"):
         for p in RULES[rule]["grid"]:
             if rule in ("F", "FI", "PB"):
                 run = {"F": fr, "FI": both, "PB": down}[rule]
@@ -161,7 +168,29 @@ def signals(df: pd.DataFrame, q80: pd.Series | None, vrank: pd.Series | None) ->
     out["PULL"] = {"stage": zero(surge & (c <= ma[5]) & (c >= ma[10]) & (chg <= 0) & (v < 0.5 * surge_vol))}
     out["BNF"] = {"stage": zero(c <= 0.85 * ma[25])}
     out["RSI2"] = {"stage": zero((c > ma[200]) & (_rsi(c, 2) < 5))}
+    out["VCP"] = {"stage": vcp_stage(df, ma)}
     return out
+
+
+def vcp_stage(df: pd.DataFrame, ma: dict | None = None) -> pd.Series:
+    """미너비니 VCP: 0=돌파 첫날, 1=피벗 3% 이내, 2=3~6% 아래, NaN=해당 없음. 수축·거래량은 전날까지로 판정."""
+    h, l, c, v = df["high"], df["low"], df["close"], df["volume"]
+    ma = ma or {}
+    m50 = c.rolling(50).mean()
+    m150, m200 = c.rolling(150).mean(), ma.get(200, c.rolling(200).mean())
+    trend = (c > m50) & (m50 > m150) & (m150 > m200) & (m200 > m200.shift(20)) \
+        & (c >= 1.25 * l.rolling(250, min_periods=200).min()) & (c >= 0.75 * h.rolling(250, min_periods=200).max())
+    depth = lambda a, b: h.shift(a).rolling(b - a).max() / l.shift(a).rolling(b - a).min() - 1  # noqa: E731
+    dA, dB, dC = depth(31, 61), depth(11, 31), depth(1, 11)
+    contract = (dA >= 0.12) & (dA > dB) & (dB > dC) & (dC <= 0.06)
+    dry = v.shift(1).rolling(10).mean() < 0.6 * v.shift(1).rolling(50).mean()
+    pivot = h.shift(1).rolling(10).max()
+    setup = trend.shift(1, fill_value=False) & contract & dry
+    brk = setup & (c > pivot) & (v >= 1.5 * v.shift(1).rolling(50).mean())
+    brk = brk & ~brk.shift(1, fill_value=False)
+    gap = pivot / c - 1
+    s = np.select([brk, setup & (gap >= 0) & (gap <= 0.03), setup & (gap > 0.03) & (gap <= 0.06)], [0, 1, 2], np.nan)
+    return pd.Series(s, index=df.index, dtype=float)
 
 
 def trade(o, h, l, c, j: int, entry: str, k_range: float | None = None, level: float | None = None) -> dict | None:

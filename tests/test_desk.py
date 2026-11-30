@@ -354,7 +354,7 @@ def test_scalp_guide_build_hourly_eval(monkeypatch):
     names = {s.code: (s.name, s.market) for s in u}
     asof = str(next(iter(frames.values())).index[-1].date())
     out = scalp.build(frames, src.ohlcv("KOSPI", 400), names, asof, asof, 0)
-    assert out["mode"] in ("추천", "관찰") and len(out["rules"]) == len(scalp.all_variants()) == 21
+    assert out["mode"] in ("추천", "관찰") and len(out["rules"]) == len(scalp.all_variants()) == 22
     assert set(out["board"]) == {"즉시", "D-1", "D-2", "D-3"}
     for lab, xs in out["board"].items():
         for x in xs:
@@ -422,3 +422,24 @@ def test_close_bet_provisional():
     s = {"pool": [{"code": c, "name": c} for c in bars], "grades": {"CLOSE": "near"}}
     cb = run_scalp.close_bet(Src(), s, now)
     assert [r["code"] for r in cb["hit"]] == ["A"] and [r["code"] for r in cb["near"]] == ["B"] and "고가 근처" in cb["near"][0]["miss"]
+
+
+def test_vcp_stage_detects_breakout():
+    """추세 + 20%→10%→5% 수축 + 거래량 마름 뒤 거래량 동반 피벗 돌파 → 즉시(0)."""
+    import numpy as np
+    import pandas as pd
+
+    from desk import scalp
+
+    n = 320
+    c = list(np.linspace(50, 100, n - 61))            # 긴 상승 추세
+    amp = [0.16] * 30 + [0.07] * 20 + [0.02] * 10     # 수축: 고저폭 ~20% → ~10% → ~4%
+    for i, a in enumerate(amp):
+        c.append(100 * (1 + (a if i % 2 else -a) * 0.5))
+    c.append(104.0)                                   # 돌파일
+    c = np.array(c)
+    vol = np.r_[np.full(n - 11, 1e6), np.full(10, 3e5), [3e6]]
+    df = pd.DataFrame({"open": c * 0.995, "high": c * 1.005, "low": c * 0.995, "close": c, "volume": vol},
+                      index=pd.bdate_range("2025-01-01", periods=n))
+    s = scalp.vcp_stage(df)
+    assert s.iloc[-1] == 0 and s.iloc[:-1].ne(0).all()   # 돌파 첫날만 즉시
