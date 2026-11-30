@@ -1,0 +1,21 @@
+{
+ "active": {
+  "F": "F7",
+  "FI": "FI5",
+  "PB": "PB3",
+  "BO": "BO55",
+  "VB": "VB",
+  "NR7": "NR7",
+  "LEAD": "LEAD",
+  "BASE": "BASE",
+  "CLOSE": "CLOSE",
+  "LIMIT": "LIMIT",
+  "PULL": "PULL",
+  "BNF": "BNF",
+  "RSI2": "RSI2"
+ },
+ "banned": {},
+ "champion": null,
+ "changes": [],
+ "live": {}
+}

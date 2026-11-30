@@ -8,12 +8,11 @@
    "entry": 153100.0,
    "entry_date": "2026-11-23",
    "days": 5,
-   "stop": 140271.0,
-   "target": 160755.0,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 172343.0,
-   "atr_stop": 140271.0,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 145500.0
   },
   "145020": {
@@ -22,12 +21,11 @@
    "entry": 206500.0,
    "entry_date": "2026-11-23",
    "days": 5,
-   "stop": 183344.86861313868,
-   "target": 216825.0,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 241232.19464720195,
-   "atr_stop": 183344.86861313868,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 210000.0
   },
   "077500": {
@@ -36,12 +34,11 @@
    "entry": 10540.0,
    "entry_date": "2026-11-24",
    "days": 4,
-   "stop": 7611.400801603207,
-   "target": 11067.0,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 14932.370741482966,
-   "atr_stop": 7611.400801603207,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 10540.0
   },
   "013360": {
@@ -50,12 +47,11 @@
    "entry": 1296.0,
    "entry_date": "2026-11-25",
    "days": 3,
-   "stop": 1137.7099236641222,
-   "target": 1360.8,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 1532.4458015267176,
-   "atr_stop": 1137.7099236641222,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 1277.0
   },
   "012750": {
@@ -64,12 +60,11 @@
    "entry": 101900.0,
    "entry_date": "2026-11-25",
    "days": 3,
-   "stop": 95888.6976516634,
-   "target": 106995.0,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 110916.45499021526,
-   "atr_stop": 95888.6976516634,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 101900.0
   },
   "021240": {
@@ -78,12 +73,11 @@
    "entry": 100400.0,
    "entry_date": "2026-11-25",
    "days": 3,
-   "stop": 88262.19497487438,
-   "target": 105420.0,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 118606.20301507537,
-   "atr_stop": 88262.19497487438,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 98100.0
   },
   "010950": {
@@ -92,12 +86,11 @@
    "entry": 97100.0,
    "entry_date": "2026-11-26",
    "days": 2,
-   "stop": 87132.01464435147,
-   "target": 101955.0,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 112051.9780334728,
-   "atr_stop": 87132.01464435147,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 100300.0
   },
   "034950": {
@@ -106,12 +99,11 @@
    "entry": 98500.0,
    "entry_date": "2026-11-26",
    "days": 2,
-   "stop": 94048.4030612245,
-   "target": 103425.0,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 105176.89285714286,
-   "atr_stop": 94048.4030612245,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 98700.0
   },
   "086790": {
@@ -120,12 +112,11 @@
    "entry": 121000.0,
    "entry_date": "2026-11-26",
    "days": 2,
-   "stop": 111715.34653465346,
-   "target": 127050.0,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 134926.9801980198,
-   "atr_stop": 111715.34653465346,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 118400.0
   },
   "055550": {
@@ -134,12 +125,11 @@
    "entry": 85200.0,
    "entry_date": "2026-11-26",
    "days": 2,
-   "stop": 77760.46370023419,
-   "target": 89460.0,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 96359.80327868853,
-   "atr_stop": 77760.46370023419,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 84000.0
   },
   "000810": {
@@ -148,12 +138,11 @@
    "entry": 519000.0,
    "entry_date": "2026-11-26",
    "days": 2,
-   "stop": 455191.3274853801,
-   "target": 544950.0,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 614713.514619883,
-   "atr_stop": 455191.3274853801,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 524000.0
   },
   "094860": {
@@ -162,12 +151,11 @@
    "entry": 1297.0,
    "entry_date": "2026-11-27",
    "days": 1,
-   "stop": 1056.580487804878,
-   "target": 1361.8500000000001,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 1657.629268292683,
-   "atr_stop": 1056.580487804878,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 1220.0
   },
   "013870": {
@@ -176,12 +164,11 @@
    "entry": 3545.0,
    "entry_date": "2026-11-27",
    "days": 1,
-   "stop": 3068.9131693198265,
-   "target": 3722.25,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "atr_target": 4258.104196816208,
-   "atr_stop": 3068.9131693198265,
-   "target_src": "전체 +5%",
+   "atr_target": 0,
+   "atr_stop": 0,
    "last": 3510.0
   }
  },
@@ -191,70 +178,70 @@
    "name": "유안타증권",
    "qty": 2577,
    "entry_ref": 3880,
-   "stop": 3533,
-   "target": 4401,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "queued_at": "2026-11-30 08:02"
+   "queued_at": "2026-11-30 13:37"
   },
   {
    "code": "064760",
    "name": "티씨케이",
    "qty": 56,
    "entry_ref": 175800,
-   "stop": 145500,
-   "target": 221250,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "queued_at": "2026-11-30 08:02"
+   "queued_at": "2026-11-30 13:37"
   },
   {
    "code": "214150",
    "name": "클래시스",
    "qty": 437,
    "entry_ref": 22850,
-   "stop": 19524,
-   "target": 27839,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "queued_at": "2026-11-30 08:02"
+   "queued_at": "2026-11-30 13:37"
   },
   {
    "code": "025770",
    "name": "한국정보통신",
    "qty": 1310,
    "entry_ref": 7630,
-   "stop": 6987,
-   "target": 8594,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "queued_at": "2026-11-30 08:02"
+   "queued_at": "2026-11-30 13:37"
   },
   {
    "code": "192650",
    "name": "드림텍",
    "qty": 1845,
    "entry_ref": 5420,
-   "stop": 4464,
-   "target": 6855,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "queued_at": "2026-11-30 08:02"
+   "queued_at": "2026-11-30 13:37"
   },
   {
    "code": "002960",
    "name": "한국쉘석유",
    "qty": 23,
    "entry_ref": 417500,
-   "stop": 367786,
-   "target": 492071,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "queued_at": "2026-11-30 08:02"
+   "queued_at": "2026-11-30 13:37"
   },
   {
    "code": "042110",
    "name": "에스씨디",
    "qty": 11778,
    "entry_ref": 849,
-   "stop": 712,
-   "target": 1055,
+   "stop": 0,
+   "target": 0,
    "hold_days": 10,
-   "queued_at": "2026-11-30 08:02"
+   "queued_at": "2026-11-30 13:37"
   }
  ],
  "closed": [
@@ -841,7 +828,9 @@
   }
  ],
  "rules": {
-  "target_pct": 5.0,
+  "target_pct": null,
   "stop_pct": null
- }
+ },
+ "exit_mode": "time",
+ "exit_mode_since": "2026-11-30 13:37"
 }
