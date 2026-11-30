@@ -133,7 +133,7 @@ def signals(df: pd.DataFrame, q80: pd.Series | None, vrank: pd.Series | None) ->
     out["CLOSE"] = {"stage": zero((chg >= 0.05) & (chg <= 0.20) & (c >= 0.97 * h) & (vr <= 30))}
     out["LIMIT"] = {"stage": zero(chg >= 0.29)}
     surge = ((chg >= 0.15) & (vr <= 50)).astype(int).rolling(10).max().shift(1).fillna(0) > 0
-    surge_vol = v.where((chg >= 0.15) & (vr <= 50)).shift(1).rolling(10).max()
+    surge_vol = v.where((chg >= 0.15) & (vr <= 50)).shift(1).rolling(10, min_periods=1).max()
     out["PULL"] = {"stage": zero(surge & (c <= ma[5]) & (c >= ma[10]) & (chg <= 0) & (v < 0.5 * surge_vol))}
     out["BNF"] = {"stage": zero(c <= 0.85 * ma[25])}
     out["RSI2"] = {"stage": zero((c > ma[200]) & (_rsi(c, 2) < 5))}
