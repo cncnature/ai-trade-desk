@@ -443,3 +443,10 @@ def test_vcp_stage_detects_breakout():
                       index=pd.bdate_range("2025-01-01", periods=n))
     s = scalp.vcp_stage(df)
     assert s.iloc[-1] == 0 and s.iloc[:-1].ne(0).all()   # 돌파 첫날만 즉시
+
+
+def test_scalp_grade_small_sample_is_weak():
+    from desk import scalp
+
+    s = {"t": 0.5, "net": 0.01, "events": 14, "t_explore": 0.5, "ex_explore": 0.01, "ex_confirm": 0.01, "net_confirm": 0.01}
+    assert scalp.grade("VCP", {"3": s}, False) == "weak"

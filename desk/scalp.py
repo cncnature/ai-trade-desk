@@ -74,6 +74,7 @@ STAGES = {0: "즉시", 1: "D-1", 2: "D-2", 3: "D-3"}
 #   ⛔ 회피  최선 t ≤ −3 (확실한 손실) 또는 강등 → 후보판에서 숨기고 개수만 표시 (채점은 계속해 다시 올라올 수 있음)
 # 같은 등급 안 순위: 추천 기법 > 외국인 보유율 상위 20%(유일하게 검증 통과한 종목 성격) > 즉시 도달 확률 > 과거 순수익 > 거래대금
 BOARD_TOP = 10
+MIN_EVENTS = 50
 GRADES = {"pass": ("✅ 통과", 0), "near": ("🟡 근접", 1), "weak": ("⚪ 약함", 2), "avoid": ("⛔ 회피", 3)}
 
 
@@ -90,7 +91,11 @@ def grade(v: str, stats: dict, banned: bool) -> str:
     _, s = best_h(stats)
     if s is None:
         return "weak"
-    return "near" if s["t"] > -2 else "weak" if s["t"] > -3 else "avoid"
+    if s["t"] <= -3:
+        return "avoid"
+    if s.get("events", 0) < MIN_EVENTS:      # 표본이 적으면 t 가 0 근처로 나와 '근접'처럼 보일 뿐 — 약함으로 묶는다
+        return "weak"
+    return "near" if s["t"] > -2 else "weak"
 
 
 def vid(rule: str, p: int) -> str:
