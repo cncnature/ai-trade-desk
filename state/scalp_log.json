@@ -54857,5 +54857,104 @@
   "k_range": 875.0,
   "level": null,
   "champ": false
+ },
+ {
+  "date": "2026-12-02",
+  "v": "F7",
+  "code": "001120",
+  "name": "LX인터내셔널",
+  "ref": 33400.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-02",
+  "v": "F7",
+  "code": "0120G0",
+  "name": "삼양바이오팜",
+  "ref": 47400.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-02",
+  "v": "F7",
+  "code": "017890",
+  "name": "한국알콜",
+  "ref": 14280.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-02",
+  "v": "F7",
+  "code": "018260",
+  "name": "삼성에스디에스",
+  "ref": 213500.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-02",
+  "v": "F7",
+  "code": "028670",
+  "name": "팬오션",
+  "ref": 5290.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-02",
+  "v": "PB3",
+  "code": "039200",
+  "name": "오스코텍",
+  "ref": 31450.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-02",
+  "v": "F7",
+  "code": "064400",
+  "name": "LG씨엔에스",
+  "ref": 74300.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-02",
+  "v": "FI5",
+  "code": "298040",
+  "name": "효성중공업",
+  "ref": 2082000.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-02",
+  "v": "BO55",
+  "code": "489460",
+  "name": "바이오비쥬",
+  "ref": 17970.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
  }
 ]
