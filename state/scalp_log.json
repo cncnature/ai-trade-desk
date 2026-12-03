@@ -70635,5 +70635,192 @@
   "k_range": 875.0,
   "level": null,
   "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "FI5",
+  "code": "003670",
+  "name": "포스코퓨처엠",
+  "ref": 189300.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "F7",
+  "code": "005010",
+  "name": "휴스틸",
+  "ref": 2830.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "F7",
+  "code": "006220",
+  "name": "제주은행",
+  "ref": 9280.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "F7",
+  "code": "007660",
+  "name": "이수페타시스",
+  "ref": 85400.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "FI5",
+  "code": "009830",
+  "name": "한화솔루션",
+  "ref": 24700.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "F7",
+  "code": "023160",
+  "name": "태광",
+  "ref": 22900.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "BO55",
+  "code": "053300",
+  "name": "한국정보인증",
+  "ref": 6600.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "F7",
+  "code": "059090",
+  "name": "미코",
+  "ref": 20800.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "FI5",
+  "code": "071970",
+  "name": "HD현대마린엔진",
+  "ref": 41050.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "FI5",
+  "code": "077970",
+  "name": "STX엔진",
+  "ref": 16810.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "F7",
+  "code": "085910",
+  "name": "네오티스",
+  "ref": 11480.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "BO55",
+  "code": "129920",
+  "name": "대성하이텍",
+  "ref": 11390.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "F7",
+  "code": "144960",
+  "name": "뉴파워프라즈마",
+  "ref": 10970.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "F7",
+  "code": "234690",
+  "name": "녹십자웰빙",
+  "ref": 9800.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "F7",
+  "code": "310200",
+  "name": "애니플러스",
+  "ref": 2760.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "BO55",
+  "code": "394800",
+  "name": "쓰리빌리언",
+  "ref": 8700.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
+ },
+ {
+  "date": "2026-12-03",
+  "v": "BO55",
+  "code": "430690",
+  "name": "한싹",
+  "ref": 4405.0,
+  "entry": "open",
+  "k_range": null,
+  "level": null,
+  "champ": false
  }
 ]
