@@ -74113,5 +74113,14 @@
 "dps": null,
 "record_date": "2026-12-31",
 "kind": null
+},
+{
+"code": "290120",
+"rcept_no": "20261208900380",
+"disclosed": "20261208",
+"report": "현금ㆍ현물배당결정",
+"dps": 100,
+"record_date": "2026-12-31",
+"kind": "현금배당"
 }
 ]
