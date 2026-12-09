@@ -1,188 +1,123 @@
 {
- "cash": 56759614.89365094,
+ "cash": 109349695.01865095,
  "start_equity": 200000000,
  "positions": {
-  "010950": {
-   "name": "S-Oil",
-   "qty": 102,
-   "entry": 97100.0,
-   "entry_date": "2026-11-26",
-   "days": 9,
-   "stop": 0,
-   "target": 0,
-   "hold_days": 10,
-   "atr_target": 0,
-   "atr_stop": 0,
-   "last": 100900.0
-  },
-  "034950": {
-   "name": "한국기업평가",
-   "qty": 101,
-   "entry": 98500.0,
-   "entry_date": "2026-11-26",
-   "days": 9,
-   "stop": 0,
-   "target": 0,
-   "hold_days": 10,
-   "atr_target": 0,
-   "atr_stop": 0,
-   "last": 98300.0
-  },
-  "086790": {
-   "name": "하나금융지주",
-   "qty": 82,
-   "entry": 121000.0,
-   "entry_date": "2026-11-26",
-   "days": 9,
-   "stop": 0,
-   "target": 0,
-   "hold_days": 10,
-   "atr_target": 0,
-   "atr_stop": 0,
-   "last": 126400.0
-  },
-  "055550": {
-   "name": "신한지주",
-   "qty": 117,
-   "entry": 85200.0,
-   "entry_date": "2026-11-26",
-   "days": 9,
-   "stop": 0,
-   "target": 0,
-   "hold_days": 10,
-   "atr_target": 0,
-   "atr_stop": 0,
-   "last": 91400.0
-  },
-  "000810": {
-   "name": "삼성화재",
-   "qty": 19,
-   "entry": 519000.0,
-   "entry_date": "2026-11-26",
-   "days": 9,
-   "stop": 0,
-   "target": 0,
-   "hold_days": 10,
-   "atr_target": 0,
-   "atr_stop": 0,
-   "last": 569000.0
-  },
   "094860": {
    "name": "네오리진",
    "qty": 7710,
    "entry": 1297.0,
    "entry_date": "2026-11-27",
-   "days": 8,
+   "days": 9,
    "stop": 0,
    "target": 0,
    "hold_days": 10,
    "atr_target": 0,
    "atr_stop": 0,
-   "last": 1275.0
+   "last": 1263.0
   },
   "013870": {
    "name": "지엠비코리아",
    "qty": 2820,
    "entry": 3545.0,
    "entry_date": "2026-11-27",
-   "days": 8,
+   "days": 9,
    "stop": 0,
    "target": 0,
    "hold_days": 10,
    "atr_target": 0,
    "atr_stop": 0,
-   "last": 3680.0
+   "last": 3700.0
   },
   "003470": {
    "name": "유안타증권",
    "qty": 2481,
    "entry": 4010.0,
    "entry_date": "2026-12-01",
-   "days": 6,
+   "days": 7,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 4215.0
+   "last": 4180.0
   },
   "064760": {
    "name": "티씨케이",
    "qty": 54,
    "entry": 183100.0,
    "entry_date": "2026-12-01",
-   "days": 6,
+   "days": 7,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 179500.0
+   "last": 174200.0
   },
   "214150": {
    "name": "클래시스",
    "qty": 421,
    "entry": 23400.0,
    "entry_date": "2026-12-01",
-   "days": 6,
+   "days": 7,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 22750.0
+   "last": 22300.0
   },
   "025770": {
    "name": "한국정보통신",
    "qty": 1277,
    "entry": 7760.0,
    "entry_date": "2026-12-01",
-   "days": 6,
+   "days": 7,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 8950.0
+   "last": 9540.0
   },
   "192650": {
    "name": "드림텍",
    "qty": 1754,
    "entry": 5700.0,
    "entry_date": "2026-12-01",
-   "days": 6,
+   "days": 7,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 5430.0
+   "last": 5590.0
   },
   "002960": {
    "name": "한국쉘석유",
    "qty": 23,
    "entry": 429000.0,
    "entry_date": "2026-12-01",
-   "days": 6,
+   "days": 7,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 438000.0
+   "last": 450000.0
   },
   "042110": {
    "name": "에스씨디",
    "qty": 10783,
    "entry": 840.0,
    "entry_date": "2026-12-01",
-   "days": 6,
+   "days": 7,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 760.0
+   "last": 768.0
   }
  },
  "pending": [],
@@ -747,6 +682,61 @@
    "qty": 99,
    "ret_pct": 0.94,
    "reason": "시간청산"
+  },
+  {
+   "code": "010950",
+   "name": "S-Oil",
+   "entry_date": "2026-11-26",
+   "exit_date": "2026-12-09",
+   "entry": 97100,
+   "exit": 103300,
+   "qty": 102,
+   "ret_pct": 6.12,
+   "reason": "시간청산"
+  },
+  {
+   "code": "034950",
+   "name": "한국기업평가",
+   "entry_date": "2026-11-26",
+   "exit_date": "2026-12-09",
+   "entry": 98500,
+   "exit": 98800,
+   "qty": 101,
+   "ret_pct": 0.05,
+   "reason": "시간청산"
+  },
+  {
+   "code": "086790",
+   "name": "하나금융지주",
+   "entry_date": "2026-11-26",
+   "exit_date": "2026-12-09",
+   "entry": 121000,
+   "exit": 127100,
+   "qty": 82,
+   "ret_pct": 4.78,
+   "reason": "시간청산"
+  },
+  {
+   "code": "055550",
+   "name": "신한지주",
+   "entry_date": "2026-11-26",
+   "exit_date": "2026-12-09",
+   "entry": 85200,
+   "exit": 92900,
+   "qty": 117,
+   "ret_pct": 8.77,
+   "reason": "시간청산"
+  },
+  {
+   "code": "000810",
+   "name": "삼성화재",
+   "entry_date": "2026-11-26",
+   "exit_date": "2026-12-09",
+   "entry": 519000,
+   "exit": 571000,
+   "qty": 19,
+   "ret_pct": 9.74,
+   "reason": "시간청산"
   }
  ],
  "curve": [
@@ -875,6 +865,12 @@
    "equity": 198007780,
    "kospi": 5328.41,
    "kosdaq": 729.53
+  },
+  {
+   "date": "2026-12-09",
+   "equity": 199305889,
+   "kospi": 5260.88,
+   "kosdaq": 724.63
   }
  ],
  "rules": {
