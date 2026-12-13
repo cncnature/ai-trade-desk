@@ -7,91 +7,91 @@
    "qty": 2481,
    "entry": 4010.0,
    "entry_date": "2026-12-01",
-   "days": 8,
+   "days": 9,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 4200.0
+   "last": 4105.0
   },
   "064760": {
    "name": "티씨케이",
    "qty": 54,
    "entry": 183100.0,
    "entry_date": "2026-12-01",
-   "days": 8,
+   "days": 9,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 178000.0
+   "last": 168400.0
   },
   "214150": {
    "name": "클래시스",
    "qty": 421,
    "entry": 23400.0,
    "entry_date": "2026-12-01",
-   "days": 8,
+   "days": 9,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 22450.0
+   "last": 23000.0
   },
   "025770": {
    "name": "한국정보통신",
    "qty": 1277,
    "entry": 7760.0,
    "entry_date": "2026-12-01",
-   "days": 8,
+   "days": 9,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 11070.0
+   "last": 11090.0
   },
   "192650": {
    "name": "드림텍",
    "qty": 1754,
    "entry": 5700.0,
    "entry_date": "2026-12-01",
-   "days": 8,
+   "days": 9,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 5590.0
+   "last": 5690.0
   },
   "002960": {
    "name": "한국쉘석유",
    "qty": 23,
    "entry": 429000.0,
    "entry_date": "2026-12-01",
-   "days": 8,
+   "days": 9,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 444000.0
+   "last": 429500.0
   },
   "042110": {
    "name": "에스씨디",
    "qty": 10783,
    "entry": 840.0,
    "entry_date": "2026-12-01",
-   "days": 8,
+   "days": 9,
    "stop": 0.0,
    "target": 0.0,
    "hold_days": 10,
    "atr_target": 0.0,
    "atr_stop": 0.0,
-   "last": 760.0
+   "last": 750.0
   }
  },
  "pending": [],
@@ -873,6 +873,12 @@
    "equity": 201479561,
    "kospi": 5351.09,
    "kosdaq": 733.78
+  },
+  {
+   "date": "2026-12-11",
+   "equity": 200716626,
+   "kospi": 5064.32,
+   "kosdaq": 707.88
   }
  ],
  "rules": {
