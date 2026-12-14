@@ -1,99 +1,7 @@
 {
- "cash": 129647580.90615095,
+ "cash": 204736618.13615096,
  "start_equity": 200000000,
- "positions": {
-  "003470": {
-   "name": "유안타증권",
-   "qty": 2481,
-   "entry": 4010.0,
-   "entry_date": "2026-12-01",
-   "days": 9,
-   "stop": 0.0,
-   "target": 0.0,
-   "hold_days": 10,
-   "atr_target": 0.0,
-   "atr_stop": 0.0,
-   "last": 4105.0
-  },
-  "064760": {
-   "name": "티씨케이",
-   "qty": 54,
-   "entry": 183100.0,
-   "entry_date": "2026-12-01",
-   "days": 9,
-   "stop": 0.0,
-   "target": 0.0,
-   "hold_days": 10,
-   "atr_target": 0.0,
-   "atr_stop": 0.0,
-   "last": 168400.0
-  },
-  "214150": {
-   "name": "클래시스",
-   "qty": 421,
-   "entry": 23400.0,
-   "entry_date": "2026-12-01",
-   "days": 9,
-   "stop": 0.0,
-   "target": 0.0,
-   "hold_days": 10,
-   "atr_target": 0.0,
-   "atr_stop": 0.0,
-   "last": 23000.0
-  },
-  "025770": {
-   "name": "한국정보통신",
-   "qty": 1277,
-   "entry": 7760.0,
-   "entry_date": "2026-12-01",
-   "days": 9,
-   "stop": 0.0,
-   "target": 0.0,
-   "hold_days": 10,
-   "atr_target": 0.0,
-   "atr_stop": 0.0,
-   "last": 11090.0
-  },
-  "192650": {
-   "name": "드림텍",
-   "qty": 1754,
-   "entry": 5700.0,
-   "entry_date": "2026-12-01",
-   "days": 9,
-   "stop": 0.0,
-   "target": 0.0,
-   "hold_days": 10,
-   "atr_target": 0.0,
-   "atr_stop": 0.0,
-   "last": 5690.0
-  },
-  "002960": {
-   "name": "한국쉘석유",
-   "qty": 23,
-   "entry": 429000.0,
-   "entry_date": "2026-12-01",
-   "days": 9,
-   "stop": 0.0,
-   "target": 0.0,
-   "hold_days": 10,
-   "atr_target": 0.0,
-   "atr_stop": 0.0,
-   "last": 429500.0
-  },
-  "042110": {
-   "name": "에스씨디",
-   "qty": 10783,
-   "entry": 840.0,
-   "entry_date": "2026-12-01",
-   "days": 9,
-   "stop": 0.0,
-   "target": 0.0,
-   "hold_days": 10,
-   "atr_target": 0.0,
-   "atr_stop": 0.0,
-   "last": 750.0
-  }
- },
+ "positions": {},
  "pending": [],
  "closed": [
   {
@@ -733,6 +641,83 @@
    "qty": 2820,
    "ret_pct": 4.39,
    "reason": "시간청산"
+  },
+  {
+   "code": "003470",
+   "name": "유안타증권",
+   "entry_date": "2026-12-01",
+   "exit_date": "2026-12-14",
+   "entry": 4010,
+   "exit": 4105,
+   "qty": 2481,
+   "ret_pct": 2.11,
+   "reason": "시간청산"
+  },
+  {
+   "code": "064760",
+   "name": "티씨케이",
+   "entry_date": "2026-12-01",
+   "exit_date": "2026-12-14",
+   "entry": 183100,
+   "exit": 166900,
+   "qty": 54,
+   "ret_pct": -9.08,
+   "reason": "시간청산"
+  },
+  {
+   "code": "214150",
+   "name": "클래시스",
+   "entry_date": "2026-12-01",
+   "exit_date": "2026-12-14",
+   "entry": 23400,
+   "exit": 26850,
+   "qty": 421,
+   "ret_pct": 14.46,
+   "reason": "시간청산"
+  },
+  {
+   "code": "025770",
+   "name": "한국정보통신",
+   "entry_date": "2026-12-01",
+   "exit_date": "2026-12-14",
+   "entry": 7760,
+   "exit": 12250,
+   "qty": 1277,
+   "ret_pct": 57.47,
+   "reason": "시간청산"
+  },
+  {
+   "code": "192650",
+   "name": "드림텍",
+   "entry_date": "2026-12-01",
+   "exit_date": "2026-12-14",
+   "entry": 5700,
+   "exit": 6270,
+   "qty": 1754,
+   "ret_pct": 9.73,
+   "reason": "시간청산"
+  },
+  {
+   "code": "002960",
+   "name": "한국쉘석유",
+   "entry_date": "2026-12-01",
+   "exit_date": "2026-12-14",
+   "entry": 429000,
+   "exit": 429500,
+   "qty": 23,
+   "ret_pct": -0.13,
+   "reason": "시간청산"
+  },
+  {
+   "code": "042110",
+   "name": "에스씨디",
+   "entry_date": "2026-12-01",
+   "exit_date": "2026-12-14",
+   "entry": 840,
+   "exit": 757,
+   "qty": 10783,
+   "ret_pct": -10.11,
+   "reason": "시간청산"
   }
  ],
  "curve": [
@@ -879,6 +864,12 @@
    "equity": 200716626,
    "kospi": 5064.32,
    "kosdaq": 707.88
+  },
+  {
+   "date": "2026-12-14",
+   "equity": 204736618,
+   "kospi": 5131.24,
+   "kosdaq": 734.17
   }
  ],
  "rules": {
