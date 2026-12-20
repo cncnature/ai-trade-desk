@@ -74106,6 +74106,15 @@
 "kind": "현금배당"
 },
 {
+"code": "001530",
+"rcept_no": "20261218800762",
+"disclosed": "20261218",
+"report": "주식배당결정",
+"dps": null,
+"record_date": "2026-12-31",
+"kind": null
+},
+{
 "code": "006730",
 "rcept_no": "20261203900522",
 "disclosed": "20261203",
@@ -74158,6 +74167,15 @@
 "dps": 770,
 "record_date": "2026-12-31",
 "kind": "현금배당"
+},
+{
+"code": "036810",
+"rcept_no": "20261218900239",
+"disclosed": "20261218",
+"report": "주식배당결정",
+"dps": null,
+"record_date": "2026-12-31",
+"kind": null
 },
 {
 "code": "037950",
