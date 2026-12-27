@@ -1,6 +1,6 @@
 {
- "day": "2026-12-25",
- "generated": "2026-12-25 07:25",
+ "day": "2026-12-28",
+ "generated": "2026-12-28 07:25",
  "n_themes": 264,
  "note": "네이버 테마 전일 등락 기준 관찰 목록 — 테마 추종이 통한다는 검증은 아직 없음 (저녁 평가로 채점 중)",
  "top": [
@@ -14,7 +14,7 @@
    "down": 16,
    "rank": 1,
    "n": 30,
-   "flow_eok": 273.9,
+   "flow_eok": 706.3,
    "leaders": [
     {
      "code": "018260",
@@ -53,7 +53,7 @@
    "down": 1,
    "rank": 2,
    "n": 5,
-   "flow_eok": 8.2,
+   "flow_eok": 99.8,
    "leaders": [
     {
      "code": "027360",
@@ -91,8 +91,8 @@
    "flat": 2,
    "down": 28,
    "rank": 3,
-   "n": 67,
-   "flow_eok": 172.3,
+   "n": 66,
+   "flow_eok": 1173.1,
    "leaders": [
     {
      "code": "347860",
@@ -131,7 +131,7 @@
    "down": 5,
    "rank": 4,
    "n": 14,
-   "flow_eok": 143.2,
+   "flow_eok": -253.5,
    "leaders": [
     {
      "code": "027360",
@@ -170,7 +170,7 @@
    "down": 3,
    "rank": 5,
    "n": 20,
-   "flow_eok": -60.7,
+   "flow_eok": 91.1,
    "leaders": [
     {
      "code": "027360",
@@ -209,7 +209,7 @@
    "down": 4,
    "rank": 6,
    "n": 12,
-   "flow_eok": 4980.5,
+   "flow_eok": 6211.8,
    "leaders": [
     {
      "code": "090460",
@@ -248,7 +248,7 @@
    "down": 3,
    "rank": 7,
    "n": 12,
-   "flow_eok": 161.7,
+   "flow_eok": 248.9,
    "leaders": [
     {
      "code": "170790",
@@ -287,7 +287,7 @@
    "down": 2,
    "rank": 8,
    "n": 13,
-   "flow_eok": 26.2,
+   "flow_eok": 86.9,
    "leaders": [
     {
      "code": "347860",
@@ -326,7 +326,7 @@
    "down": 6,
    "rank": 9,
    "n": 20,
-   "flow_eok": 7311.1,
+   "flow_eok": 12048.9,
    "leaders": [
     {
      "code": "090460",
@@ -365,7 +365,7 @@
    "down": 2,
    "rank": 10,
    "n": 6,
-   "flow_eok": 8256.0,
+   "flow_eok": 12225.2,
    "leaders": [
     {
      "code": "066570",
@@ -402,55 +402,55 @@
    "name": "AI 챗봇(챗GPT 등)",
    "no": "529",
    "rank": 1,
-   "prev_avg_rank": 133
+   "prev_avg_rank": 119
   },
   {
    "name": "야놀자(Yanolja)",
    "no": "483",
    "rank": 2,
-   "prev_avg_rank": 116
+   "prev_avg_rank": 105
   },
   {
    "name": "지능형로봇/인공지능(AI)",
    "no": "99",
    "rank": 3,
-   "prev_avg_rank": 130
+   "prev_avg_rank": 116
   },
   {
    "name": "스페이스X(SpaceX)",
    "no": "584",
    "rank": 4,
-   "prev_avg_rank": 137
+   "prev_avg_rank": 124
   },
   {
    "name": "창투사",
    "no": "119",
    "rank": 5,
-   "prev_avg_rank": 90
+   "prev_avg_rank": 67
   },
   {
    "name": "무선충전기술",
    "no": "321",
    "rank": 6,
-   "prev_avg_rank": 103
+   "prev_avg_rank": 102
   },
   {
    "name": "마이데이터",
    "no": "507",
    "rank": 7,
-   "prev_avg_rank": 119
+   "prev_avg_rank": 113
   },
   {
    "name": "딥페이크(deepfake)",
    "no": "566",
    "rank": 8,
-   "prev_avg_rank": 124
+   "prev_avg_rank": 122
   },
   {
    "name": "아이폰",
    "no": "388",
    "rank": 9,
-   "prev_avg_rank": 127
+   "prev_avg_rank": 117
   },
   {
    "name": "IT 대표주",
@@ -459,7 +459,7 @@
    "prev_avg_rank": 142
   }
  ],
- "flow_day": "2026-12-23",
+ "flow_day": "2026-12-24",
  "flow": [
   {
    "no": "173",
@@ -471,7 +471,7 @@
    "down": 2,
    "rank": 10,
    "n": 6,
-   "flow_eok": 8256.0,
+   "flow_eok": 12225.2,
    "leaders": [
     {
      "code": "066570",
@@ -510,7 +510,7 @@
    "down": 6,
    "rank": 9,
    "n": 20,
-   "flow_eok": 7311.1,
+   "flow_eok": 12048.9,
    "leaders": [
     {
      "code": "090460",
@@ -549,7 +549,7 @@
    "down": 4,
    "rank": 6,
    "n": 12,
-   "flow_eok": 4980.5,
+   "flow_eok": 6211.8,
    "leaders": [
     {
      "code": "090460",
@@ -579,45 +579,6 @@
    ]
   },
   {
-   "no": "529",
-   "name": "AI 챗봇(챗GPT 등)",
-   "chg": 6.18,
-   "chg3": null,
-   "up": 16,
-   "flat": 0,
-   "down": 16,
-   "rank": 1,
-   "n": 30,
-   "flow_eok": 273.9,
-   "leaders": [
-    {
-     "code": "018260",
-     "name": "삼성에스디에스",
-     "chg": 5.34
-    },
-    {
-     "code": "047560",
-     "name": "이스트소프트",
-     "chg": 2.96
-    },
-    {
-     "code": "204620",
-     "name": "글로벌텍스프리",
-     "chg": 2.29
-    },
-    {
-     "code": "039290",
-     "name": "인포뱅크",
-     "chg": 1.51
-    },
-    {
-     "code": "099390",
-     "name": "브레인즈컴퍼니",
-     "chg": 1.5
-    }
-   ]
-  },
-  {
    "no": "99",
    "name": "지능형로봇/인공지능(AI)",
    "chg": 3.53,
@@ -626,8 +587,8 @@
    "flat": 2,
    "down": 28,
    "rank": 3,
-   "n": 67,
-   "flow_eok": 172.3,
+   "n": 66,
+   "flow_eok": 1173.1,
    "leaders": [
     {
      "code": "347860",
@@ -657,6 +618,45 @@
    ]
   },
   {
+   "no": "529",
+   "name": "AI 챗봇(챗GPT 등)",
+   "chg": 6.18,
+   "chg3": null,
+   "up": 16,
+   "flat": 0,
+   "down": 16,
+   "rank": 1,
+   "n": 30,
+   "flow_eok": 706.3,
+   "leaders": [
+    {
+     "code": "018260",
+     "name": "삼성에스디에스",
+     "chg": 5.34
+    },
+    {
+     "code": "047560",
+     "name": "이스트소프트",
+     "chg": 2.96
+    },
+    {
+     "code": "204620",
+     "name": "글로벌텍스프리",
+     "chg": 2.29
+    },
+    {
+     "code": "039290",
+     "name": "인포뱅크",
+     "chg": 1.51
+    },
+    {
+     "code": "099390",
+     "name": "브레인즈컴퍼니",
+     "chg": 1.5
+    }
+   ]
+  },
+  {
    "no": "507",
    "name": "마이데이터",
    "chg": 2.36,
@@ -666,7 +666,7 @@
    "down": 3,
    "rank": 7,
    "n": 12,
-   "flow_eok": 161.7,
+   "flow_eok": 248.9,
    "leaders": [
     {
      "code": "170790",
@@ -696,16 +696,55 @@
    ]
   },
   {
-   "no": "584",
-   "name": "스페이스X(SpaceX)",
-   "chg": 3.37,
+   "no": "483",
+   "name": "야놀자(Yanolja)",
+   "chg": 6.08,
    "chg3": null,
-   "up": 9,
+   "up": 4,
    "flat": 0,
-   "down": 5,
-   "rank": 4,
-   "n": 14,
-   "flow_eok": 143.2,
+   "down": 1,
+   "rank": 2,
+   "n": 5,
+   "flow_eok": 99.8,
+   "leaders": [
+    {
+     "code": "027360",
+     "name": "아주IB투자",
+     "chg": 23.54
+    },
+    {
+     "code": "088350",
+     "name": "한화생명",
+     "chg": 3.02
+    },
+    {
+     "code": "019550",
+     "name": "SBI인베스트먼트",
+     "chg": 2.91
+    },
+    {
+     "code": "003530",
+     "name": "한화투자증권",
+     "chg": 1.88
+    },
+    {
+     "code": "035080",
+     "name": "그래디언트",
+     "chg": -0.97
+    }
+   ]
+  },
+  {
+   "no": "119",
+   "name": "창투사",
+   "chg": 3.03,
+   "chg3": null,
+   "up": 17,
+   "flat": 0,
+   "down": 3,
+   "rank": 5,
+   "n": 20,
+   "flow_eok": 91.1,
    "leaders": [
     {
      "code": "027360",
@@ -718,58 +757,19 @@
      "chg": 9.88
     },
     {
-     "code": "001430",
-     "name": "세아베스틸지주",
-     "chg": 6.84
+     "code": "293580",
+     "name": "나우IB",
+     "chg": 3.61
     },
     {
-     "code": "274090",
-     "name": "켄코아에어로스페이스",
-     "chg": 6.33
+     "code": "026890",
+     "name": "스틱인베스트먼트",
+     "chg": 3.29
     },
     {
-     "code": "295310",
-     "name": "에이치브이엠",
-     "chg": 4.05
-    }
-   ]
-  },
-  {
-   "no": "566",
-   "name": "딥페이크(deepfake)",
-   "chg": 2.19,
-   "chg3": null,
-   "up": 9,
-   "flat": 2,
-   "down": 2,
-   "rank": 8,
-   "n": 13,
-   "flow_eok": 26.2,
-   "leaders": [
-    {
-     "code": "347860",
-     "name": "알체라",
-     "chg": 18.97
-    },
-    {
-     "code": "150900",
-     "name": "파수AI",
-     "chg": 7.1
-    },
-    {
-     "code": "411080",
-     "name": "샌즈랩",
-     "chg": 4.15
-    },
-    {
-     "code": "047560",
-     "name": "이스트소프트",
-     "chg": 2.96
-    },
-    {
-     "code": "330730",
-     "name": "스톤브릿지벤처스",
-     "chg": 2.53
+     "code": "289080",
+     "name": "SV인베스트먼트",
+     "chg": 2.94
     }
    ]
   }
