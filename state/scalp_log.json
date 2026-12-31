@@ -94877,7 +94877,9 @@
   "entry": "close",
   "k_range": null,
   "level": null,
-  "champ": false
+  "champ": false,
+  "out": {},
+  "kospi": {}
  },
  {
   "date": "2026-12-30",
@@ -96835,7 +96837,9 @@
   "entry": "close",
   "k_range": null,
   "level": null,
-  "champ": false
+  "champ": false,
+  "out": {},
+  "kospi": {}
  },
  {
   "date": "2026-12-30",
@@ -98518,7 +98522,9 @@
   "entry": "close",
   "k_range": null,
   "level": null,
-  "champ": false
+  "champ": false,
+  "out": {},
+  "kospi": {}
  },
  {
   "date": "2026-12-30",
@@ -99728,7 +99734,9 @@
   "entry": "close",
   "k_range": null,
   "level": null,
-  "champ": false
+  "champ": false,
+  "out": {},
+  "kospi": {}
  },
  {
   "date": "2026-12-30",
@@ -101202,7 +101210,9 @@
   "entry": "close",
   "k_range": null,
   "level": null,
-  "champ": false
+  "champ": false,
+  "out": {},
+  "kospi": {}
  },
  {
   "date": "2026-12-30",
@@ -101345,7 +101355,9 @@
   "entry": "close",
   "k_range": null,
   "level": null,
-  "champ": false
+  "champ": false,
+  "out": {},
+  "kospi": {}
  },
  {
   "date": "2026-12-30",
@@ -101554,7 +101566,9 @@
   "entry": "close",
   "k_range": null,
   "level": null,
-  "champ": false
+  "champ": false,
+  "out": {},
+  "kospi": {}
  },
  {
   "date": "2026-12-30",
@@ -101939,7 +101953,9 @@
   "entry": "close",
   "k_range": null,
   "level": null,
-  "champ": false
+  "champ": false,
+  "out": {},
+  "kospi": {}
  },
  {
   "date": "2026-12-30",
@@ -104117,7 +104133,9 @@
   "entry": "close",
   "k_range": null,
   "level": null,
-  "champ": false
+  "champ": false,
+  "out": {},
+  "kospi": {}
  },
  {
   "date": "2026-12-30",
@@ -104271,7 +104289,9 @@
   "entry": "close",
   "k_range": null,
   "level": null,
-  "champ": false
+  "champ": false,
+  "out": {},
+  "kospi": {}
  },
  {
   "date": "2026-12-30",
